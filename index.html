@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOTO___POV — Motorsport Photography</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --bg:       #070707;
+  --bg2:      #0f0f0f;
+  --bg3:      #161616;
+  --white:    #FFFFFF;
+  --g1:       #9A9A9A;
+  --g2:       #4A4A4A;
+  --g3:       #1E1E1E;
+  --red:      #FF3200;
+  --red-dim:  rgba(255,50,0,0.12);
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 52px;
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  background:rgba(7,7,7,0.6);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  transition:background .4s;
+}
+nav.solid{background:rgba(7,7,7,0.96);}
+
+.nav-logo{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;font-size:17px;letter-spacing:.15em;
+  color:var(--white);text-decoration:none;
+}
+.nav-logo em{font-style:normal;color:var(--red);}
+
+.nav-links{list-style:none;display:flex;gap:36px;align-items:center;}
+.nav-links a{
+  color:var(--g1);text-decoration:none;
+  font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  transition:color .25s;
+}
+.nav-links a:hover{color:var(--white);}
+.nav-links .cta a{
+  color:var(--white);
+  border:1px solid rgba(255,255,255,0.25);
+  padding:8px 20px;border-radius:100px;
+  transition:all .25s;
+}
+.nav-links .cta a:hover{background:var(--white);color:var(--bg);}
+
+/* ── HERO ── */
+.hero{
+  min-height:100svh;
+  position:relative;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 52px 80px;
+  overflow:hidden;
+}
+
+/* cinematic dark background layers */
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 70% at 72% 45%, rgba(255,50,0,.11) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 20% 70%, rgba(255,80,0,.05) 0%, transparent 60%),
+    linear-gradient(160deg,#070707 0%,#0d0808 45%,#070707 100%);
+}
+
+/* subtle grid lines for the futuristic/techy feel */
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:90px 90px;
+  mask-image:linear-gradient(to bottom,transparent 0%,black 30%,black 70%,transparent 100%);
+}
+
+/* abstract speed-line: a single angled bright streak */
+.hero-streak{
+  position:absolute;
+  top:18%;right:8%;
+  width:1px;height:55%;
+  background:linear-gradient(to bottom,transparent,rgba(255,50,0,.35),transparent);
+  transform:rotate(-12deg);
+  pointer-events:none;
+}
+.hero-streak::after{
+  content:'';position:absolute;left:-6px;top:0;
+  width:12px;height:100%;
+  background:linear-gradient(to bottom,transparent,rgba(255,50,0,.06),transparent);
+  filter:blur(6px);
+}
+
+/* big ambient glow */
+.hero-orb{
+  position:absolute;right:22%;top:50%;
+  transform:translateY(-50%);
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(255,50,0,.13) 0%,rgba(255,80,0,.05) 35%,transparent 70%);
+  border-radius:50%;
+  animation:orb 5s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes orb{0%,100%{transform:translateY(-50%) scale(1);}50%{transform:translateY(-50%) scale(1.08);}}
+
+.hero-content{position:relative;z-index:2;max-width:840px;}
+
+.hero-eyebrow{
+  display:flex;align-items:center;gap:12px;
+  font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--red);margin-bottom:28px;
+}
+.hero-eyebrow .line{display:block;width:28px;height:1px;background:var(--red);}
+
+.hero-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;
+  font-size:clamp(78px,11vw,162px);
+  line-height:.88;
+  letter-spacing:-.025em;
+  text-transform:uppercase;
+  margin-bottom:36px;
+}
+.hero-title .outline{
+  display:block;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,.22);
+}
+
+.hero-sub{
+  font-size:16px;font-weight:300;line-height:1.75;
+  color:var(--g1);max-width:380px;margin-bottom:52px;
+}
+
+.hero-cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+
+.btn-pill{
+  display:inline-block;padding:14px 36px;
+  font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  border-radius:100px;text-decoration:none;transition:all .3s;
+}
+.btn-pill.solid{background:var(--white);color:var(--bg);}
+.btn-pill.solid:hover{background:var(--red);color:var(--white);transform:translateY(-2px);}
+.btn-pill.ghost{
+  color:var(--g1);
+  border:1px solid var(--g2);
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-pill.ghost:hover{border-color:var(--white);color:var(--white);}
+.btn-pill.ghost svg{transition:transform .3s;}
+.btn-pill.ghost:hover svg{transform:translateX(3px);}
+
+.hero-scroll{
+  position:absolute;bottom:40px;right:52px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--g2);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  z-index:2;
+}
+.scroll-bar{width:1px;height:44px;background:linear-gradient(to bottom,var(--g2),transparent);animation:sb 2.2s ease-in-out infinite;}
+@keyframes sb{0%{transform:scaleY(0);transform-origin:top;}55%{transform:scaleY(1);transform-origin:top;}56%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+/* ── STATS BAND ── */
+.stats-band{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--g3);border-bottom:1px solid var(--g3);
+}
+.stat{
+  padding:44px 52px;border-right:1px solid var(--g3);
+  position:relative;overflow:hidden;
+}
+.stat:last-child{border-right:none;}
+.stat::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--red);transform:scaleX(0);transform-origin:left;
+  transition:transform .5s ease;
+}
+.stat:hover::after{transform:scaleX(1);}
+.stat-n{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;font-size:62px;line-height:1;
+  color:var(--white);
+}
+.stat-n sup{font-size:.35em;color:var(--red);vertical-align:super;margin-left:2px;}
+.stat-l{
+  font-size:11px;font-weight:400;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--g1);margin-top:6px;
+}
+
+/* ── SECTION COMMON ── */
+section{padding:120px 52px;}
+
+.sec-label{
+  font-size:11px;font-weight:500;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--red);margin-bottom:18px;
+  display:flex;align-items:center;gap:12px;
+}
+.sec-label::before{content:'___';font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.06em;}
+
+.sec-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;text-transform:uppercase;
+  font-size:clamp(44px,5.5vw,80px);line-height:.95;letter-spacing:-.01em;
+}
+
+.sec-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:64px;
+}
+
+.sec-link{
+  color:var(--g1);text-decoration:none;
+  font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  border-bottom:1px solid var(--g2);padding-bottom:2px;
+  transition:all .25s;white-space:nowrap;
+}
+.sec-link:hover{color:var(--white);border-color:var(--white);}
+
+/* ── PORTFOLIO GRID ── */
+.pg{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-auto-rows:auto;
+  gap:10px;
+}
+
+.pi{position:relative;overflow:hidden;cursor:pointer;background:var(--bg3);}
+/* layout assignments */
+.pi:nth-child(1){grid-column:span 8;}
+.pi:nth-child(2){grid-column:span 4;}
+.pi:nth-child(3){grid-column:span 4;}
+.pi:nth-child(4){grid-column:span 4;}
+.pi:nth-child(5){grid-column:span 4;}
+
+.pi-inner{
+  width:100%;position:relative;overflow:hidden;
+  min-height:300px;
+}
+.pi:nth-child(1) .pi-inner{min-height:520px;}
+
+/* CSS art placeholders – cinematic automotive */
+.art{
+  position:absolute;inset:0;
+  transition:transform .7s cubic-bezier(.25,.46,.45,.94);
+}
+.pi:hover .art{transform:scale(1.05);}
+
+.art-1{
+  background:
+    radial-gradient(ellipse 60% 80% at 65% 45%,rgba(255,60,0,.22) 0%,transparent 55%),
+    radial-gradient(ellipse 30% 40% at 20% 80%,rgba(255,100,0,.08) 0%,transparent 45%),
+    linear-gradient(135deg,#080303 0%,#150800 40%,#1f0d00 65%,#0a0404 100%);
+}
+.art-1::before{
+  content:'';position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0px,rgba(255,255,255,.015) 1px,transparent 1px,transparent 80px),
+    repeating-linear-gradient(180deg,rgba(255,255,255,.015) 0px,rgba(255,255,255,.015) 1px,transparent 1px,transparent 80px);
+}
+.art-2{
+  background:
+    radial-gradient(ellipse 50% 60% at 40% 55%,rgba(80,120,255,.1) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 30%,rgba(255,50,0,.08) 0%,transparent 50%),
+    linear-gradient(200deg,#04050f 0%,#080c1c 55%,#060808 100%);
+}
+.art-3{
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 60%,rgba(255,70,0,.16) 0%,transparent 58%),
+    linear-gradient(150deg,#090404 0%,#1a0900 50%,#0a0606 100%);
+}
+.art-3::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:40%;
+  background:linear-gradient(to top,rgba(0,0,0,.7),transparent);
+}
+.art-4{
+  background:
+    radial-gradient(ellipse 55% 70% at 70% 40%,rgba(255,50,0,.18) 0%,transparent 55%),
+    linear-gradient(110deg,#08050a 0%,#12080a 50%,#080508 100%);
+}
+.art-5{
+  background:
+    radial-gradient(ellipse 60% 60% at 30% 50%,rgba(100,90,255,.1) 0%,transparent 55%),
+    radial-gradient(ellipse 40% 40% at 80% 70%,rgba(255,60,0,.1) 0%,transparent 50%),
+    linear-gradient(170deg,#050508 0%,#0a0810 55%,#080808 100%);
+}
+
+/* speed-line overlays on some cells */
+.art-1::after{
+  content:'';position:absolute;
+  top:0;right:15%;bottom:0;
+  width:1px;
+  background:linear-gradient(to bottom,transparent 0%,rgba(255,70,0,.4) 40%,rgba(255,70,0,.4) 60%,transparent 100%);
+  filter:blur(1px);
+}
+
+/* hoverable overlay info */
+.pi-ov{
+  position:absolute;inset:0;z-index:4;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:24px 28px;
+  background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 55%);
+  opacity:0;transition:opacity .4s ease;
+}
+.pi:hover .pi-ov{opacity:1;}
+.pi-cat{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:4px;}
+.pi-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;letter-spacing:.04em;}
+
+/* SVG vehicle silhouette inside each cell */
+.vi{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;
+  pointer-events:none;
+}
+.vi svg{opacity:.07;width:45%;max-width:200px;}
+
+/* ── SERVICES ── */
+.svc-section{
+  background:var(--bg2);
+  border-top:1px solid var(--g3);border-bottom:1px solid var(--g3);
+  padding:0;
+}
+.svc-head{padding:80px 52px 48px;}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);}
+
+.svc-card{
+  padding:52px;border-right:1px solid var(--g3);
+  position:relative;overflow:hidden;transition:background .35s;
+}
+.svc-card:last-child{border-right:none;}
+.svc-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s;
+}
+.svc-card:hover::after{transform:scaleX(1);}
+.svc-card:hover{background:rgba(255,50,0,.04);}
+
+.svc-num{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:36px;
+}
+.svc-ico{color:var(--g2);margin-bottom:24px;}
+.svc-name{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:36px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:16px;
+}
+.svc-desc{font-size:14px;font-weight:300;color:var(--g1);line-height:1.75;}
+.svc-foot{height:80px;}
+
+/* ── ABOUT ── */
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+
+.about-vis{position:relative;height:520px;}
+.about-art{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 70% at 55% 45%,rgba(255,55,0,.18) 0%,transparent 60%),
+    linear-gradient(135deg,#0a0303 0%,#1c0900 50%,#0a0404 100%);
+  overflow:hidden;
+}
+.about-art::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 1px,transparent 90px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 1px,transparent 90px);
+}
+.about-tag{
+  position:absolute;bottom:28px;right:-1px;
+  background:var(--red);padding:18px 28px;z-index:4;
+}
+.about-tag h3{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:18px;letter-spacing:.12em;}
+.about-tag p{font-size:10px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin-top:3px;}
+
+.triple{display:flex;gap:5px;margin-bottom:24px;}
+.triple span{display:block;width:28px;height:2px;background:var(--red);}
+
+.about-text h2{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:clamp(40px,4.5vw,64px);text-transform:uppercase;
+  line-height:.95;letter-spacing:-.01em;margin-bottom:32px;
+}
+.about-text p{font-size:15px;font-weight:300;color:var(--g1);line-height:1.8;margin-bottom:18px;}
+.about-text p strong{color:var(--white);font-weight:500;}
+
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px;}
+.tag{
+  display:inline-block;padding:6px 16px;
+  border:1px solid var(--g3);border-radius:100px;
+  font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--g1);transition:all .25s;
+}
+.tag:hover{border-color:var(--red);color:var(--red);}
+
+/* ── CONTACT ── */
+.contact-sec{
+  text-align:center;position:relative;overflow:hidden;
+  padding:150px 52px;
+}
+.contact-sec::before{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:900px;height:900px;
+  background:radial-gradient(circle,rgba(255,50,0,.09) 0%,transparent 65%);
+  pointer-events:none;
+}
+.contact-title{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:clamp(64px,9vw,140px);text-transform:uppercase;
+  line-height:.88;letter-spacing:-.025em;
+  margin-bottom:36px;position:relative;
+}
+.contact-title .out{
+  display:block;color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,.18);
+}
+.contact-sub{
+  font-size:16px;font-weight:300;color:var(--g1);
+  max-width:380px;margin:0 auto 52px;line-height:1.7;
+}
+.contact-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+/* ── FOOTER ── */
+footer{
+  padding:28px 52px;
+  border-top:1px solid var(--g3);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.ft-logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:14px;letter-spacing:.15em;color:var(--g2);}
+.ft-logo em{font-style:normal;color:var(--red);}
+.ft-copy{font-size:12px;color:var(--g2);}
+.ft-ig{font-size:12px;color:var(--g2);text-decoration:none;transition:color .25s;}
+.ft-ig:hover{color:var(--g1);}
+
+/* ── REVEAL ANIMATIONS ── */
+.r{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.25,.46,.45,.94),transform .8s cubic-bezier(.25,.46,.45,.94);}
+.r.on{opacity:1;transform:none;}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}.d4{transition-delay:.4s;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  nav{padding:18px 28px;}
+  section{padding:80px 28px;}
+  .hero{padding:0 28px 64px;}
+  .stats-band{grid-template-columns:repeat(2,1fr);}
+  .stat:nth-child(2){border-right:none;}
+  .stat:nth-child(3){border-top:1px solid var(--g3);}
+  .stat:nth-child(4){border-top:1px solid var(--g3);}
+  .svc-grid{grid-template-columns:1fr;} 
+  .svc-card{border-right:none;border-bottom:1px solid var(--g3);}
+  .svc-card:last-child{border-bottom:none;}
+  .svc-head{padding:64px 28px 40px;}
+  .svc-card{padding:44px 28px;}
+  .about-wrap{grid-template-columns:1fr;gap:48px;}
+  .about-vis{height:320px;}
+  .about-tag{right:0;}
+  footer{flex-direction:column;gap:12px;text-align:center;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .pg{grid-template-columns:1fr 1fr;}
+  .pi{grid-column:span 1!important;}
+  .pi:nth-child(1) .pi-inner{min-height:280px;}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:24px;}
+  .hero-scroll{display:none;}
+}
+@media(prefers-reduced-motion:reduce){
+  .r,.art,.orb,.scroll-bar{transition:none;animation:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">MOTO<em>___</em>POV</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li class="cta"><a href="#contact">Book a Shoot</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-streak"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="line"></span>Motorsport Photography</div>
+    <h1 class="hero-title">
+      Through<br>
+      <span class="outline">the Lens.</span>
+    </h1>
+    <p class="hero-sub">Motorcycles. Supercars. The machines built to move faster than your eyes can follow — captured frame-perfect.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-pill solid">View Work</a>
+      <a href="https://www.instagram.com/moto___pov/" target="_blank" class="btn-pill ghost">
+        @moto___pov
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-bar"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stat r">
+    <div class="stat-n">500<sup>+</sup></div>
+    <div class="stat-l">Machines Captured</div>
+  </div>
+  <div class="stat r d1">
+    <div class="stat-n">4<sup>K</sup></div>
+    <div class="stat-l">Instagram Followers</div>
+  </div>
+  <div class="stat r d2">
+    <div class="stat-n">3<sup>+</sup></div>
+    <div class="stat-l">Years On The Road</div>
+  </div>
+  <div class="stat r d3">
+    <div class="stat-n">100<sup>%</sup></div>
+    <div class="stat-l">Passion Driven</div>
+  </div>
+</div>
+
+<!-- WORK -->
+<section id="work">
+  <div class="sec-head r">
+    <div>
+      <div class="sec-label">Portfolio</div>
+      <h2 class="sec-title">Selected<br>Work</h2>
+    </div>
+    <a href="https://www.instagram.com/moto___pov/" target="_blank" class="sec-link">View on Instagram</a>
+  </div>
+
+  <div class="pg">
+    <!-- Large hero cell -->
+    <div class="pi r">
+      <div class="pi-inner">
+        <div class="art art-1"></div>
+        <div class="vi">
+          <svg viewBox="0 0 120 70" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="22" cy="52" r="14" fill="none"/>
+            <circle cx="98" cy="52" r="14" fill="none"/>
+            <path d="M22 38 L38 20 L72 20 L84 38 L98 38"/>
+            <path d="M58 20 L52 10 L78 10 L84 20"/>
+            <path d="M38 38 L22 38"/>
+          </svg>
+        </div>
+        <div class="pi-ov">
+          <div class="pi-cat">Motorcycle</div>
+          <div class="pi-name">Full Send</div>
+        </div>
+      </div>
+    </div>
+    <!-- Small cell 2 -->
+    <div class="pi r d1">
+      <div class="pi-inner">
+        <div class="art art-2"></div>
+        <div class="vi">
+          <svg viewBox="0 0 140 70" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+            <rect x="8" y="26" width="124" height="28" rx="5" fill="none"/>
+            <path d="M24 26 L36 10 L104 10 L116 26"/>
+            <circle cx="34" cy="54" r="10" fill="none"/>
+            <circle cx="106" cy="54" r="10" fill="none"/>
+          </svg>
+        </div>
+        <div class="pi-ov">
+          <div class="pi-cat">Supercar</div>
+          <div class="pi-name">Night Run</div>
+        </div>
+      </div>
+    </div>
+    <!-- Small cell 3 -->
+    <div class="pi r d2">
+      <div class="pi-inner">
+        <div class="art art-3"></div>
+        <div class="vi">
+          <svg viewBox="0 0 120 70" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="22" cy="52" r="14" fill="none"/>
+            <circle cx="98" cy="52" r="14" fill="none"/>
+            <path d="M22 38 L38 20 L72 20 L84 38 L98 38"/>
+          </svg>
+        </div>
+        <div class="pi-ov">
+          <div class="pi-cat">Track Day</div>
+          <div class="pi-name">Apex Seeker</div>
+        </div>
+      </div>
+    </div>
+    <!-- Small cell 4 -->
+    <div class="pi r d1">
+      <div class="pi-inner">
+        <div class="art art-4"></div>
+        <div class="vi">
+          <svg viewBox="0 0 140 70" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+            <rect x="8" y="26" width="124" height="28" rx="5" fill="none"/>
+            <path d="M24 26 L36 10 L104 10 L116 26"/>
+            <circle cx="34" cy="54" r="10" fill="none"/>
+            <circle cx="106" cy="54" r="10" fill="none"/>
+          </svg>
+        </div>
+        <div class="pi-ov">
+          <div class="pi-cat">Supercar</div>
+          <div class="pi-name">Golden Hour</div>
+        </div>
+      </div>
+    </div>
+    <!-- Small cell 5 -->
+    <div class="pi r d2">
+      <div class="pi-inner">
+        <div class="art art-5"></div>
+        <div class="vi">
+          <svg viewBox="0 0 120 70" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="22" cy="52" r="14" fill="none"/>
+            <circle cx="98" cy="52" r="14" fill="none"/>
+            <path d="M22 38 L38 20 L72 20 L84 38 L98 38"/>
+            <path d="M58 20 L52 10 L78 10 L84 20"/>
+          </svg>
+        </div>
+        <div class="pi-ov">
+          <div class="pi-cat">Editorial</div>
+          <div class="pi-name">Dusk Rider</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<div class="svc-section" id="services">
+  <div class="svc-head">
+    <div class="sec-label r">What I Do</div>
+    <h2 class="sec-title r">Services</h2>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card r">
+      <div class="svc-num">01</div>
+      <div class="svc-ico">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="9" cy="30" r="7" fill="none"/>
+          <circle cx="31" cy="30" r="7" fill="none"/>
+          <path d="M9 23 L14 13 L26 13 L31 23 L31 23"/>
+          <path d="M20 13 L18 7 L28 7 L31 13"/>
+          <path d="M14 23 L9 23"/>
+        </svg>
+      </div>
+      <div class="svc-name">Motorcycle<br>Shoots</div>
+      <p class="svc-desc">Sportbikes, nakeds, cruisers, scramblers — every machine has a story. I find the angle that makes it electric.</p>
+    </div>
+    <div class="svc-card r d1">
+      <div class="svc-num">02</div>
+      <div class="svc-ico">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <rect x="3" y="19" width="34" height="13" rx="3" fill="none"/>
+          <path d="M7 19 L12 9 L28 9 L33 19"/>
+          <circle cx="10" cy="32" r="5" fill="none"/>
+          <circle cx="30" cy="32" r="5" fill="none"/>
+        </svg>
+      </div>
+      <div class="svc-name">Supercar<br>Shoots</div>
+      <p class="svc-desc">Exotics, hypercars, classics. Static or rolling — engineered to create images as sharp as the machines themselves.</p>
+    </div>
+    <div class="svc-card r d2">
+      <div class="svc-num">03</div>
+      <div class="svc-ico">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <rect x="6" y="8" width="28" height="22" rx="2" fill="none"/>
+          <circle cx="20" cy="19" r="6" fill="none"/>
+          <path d="M6 33 L34 33"/>
+          <circle cx="9" cy="11" r="1.5" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <div class="svc-name">Content<br>&amp; Editorial</div>
+      <p class="svc-desc">Social content, brand campaigns, and editorial features — visual storytelling built for platforms that demand quality.</p>
+    </div>
+  </div>
+  <div class="svc-foot"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-vis r">
+      <div class="about-art">
+        <div class="vi" style="height:100%;opacity:.08;">
+          <svg viewBox="0 0 140 90" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" style="width:65%;max-width:320px;">
+            <circle cx="22" cy="66" r="18" fill="none"/>
+            <circle cx="118" cy="66" r="18" fill="none"/>
+            <path d="M22 48 L42 26 L88 26 L104 48 L118 48"/>
+            <path d="M68 26 L60 12 L96 12 L104 26"/>
+            <path d="M42 48 L22 48"/>
+          </svg>
+        </div>
+      </div>
+      <div class="about-tag">
+        <h3>MOTO___POV</h3>
+        <p>Motorsport Photography</p>
+      </div>
+    </div>
+
+    <div class="about-text r d1">
+      <div class="triple"><span></span><span></span><span></span></div>
+      <h2>Behind the<br>Camera</h2>
+      <p>Moto___POV is a Brisbane-based motorsport photographer obsessed with <strong>two wheels and four</strong> — capturing machines the way they deserve to be seen.</p>
+      <p>Every shoot is approached with the same energy as the machines themselves: <strong>precise, deliberate, and full throttle.</strong> Whether it's a street-legal superbike at golden hour or a supercar under city lights, the goal is always the same — an image you can feel.</p>
+      <div class="tags">
+        <span class="tag">Motorcycles</span>
+        <span class="tag">Supercars</span>
+        <span class="tag">Track Days</span>
+        <span class="tag">Brisbane</span>
+        <span class="tag">Editorial</span>
+        <span class="tag">Social Content</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <div class="sec-label r" style="justify-content:center;">Get In Touch</div>
+  <h2 class="contact-title r">
+    Let's<br>
+    <span class="out">Shoot.</span>
+  </h2>
+  <p class="contact-sub r">Got a machine worth shooting? Let's make something worth keeping.</p>
+  <div class="contact-btns r">
+    <a href="mailto:hello@motopov.com" class="btn-pill solid">Send an Email</a>
+    <a href="https://www.instagram.com/moto___pov/" target="_blank" class="btn-pill ghost">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @moto___pov
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-logo">MOTO<em>___</em>POV</div>
+  <div class="ft-copy">© 2025 moto___pov. All rights reserved.</div>
+  <a href="https://www.instagram.com/moto___pov/" target="_blank" class="ft-ig">@moto___pov on Instagram</a>
+</footer>
+
+<script>
+// Scroll reveal
+const ro = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');});
+},{threshold:.08,rootMargin:'0px 0px -32px 0px'});
+document.querySelectorAll('.r').forEach(el=>ro.observe(el));
+
+// Nav solidify on scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('solid',window.scrollY>64);
+},{passive:true});
+</script>
+
+</body>
+</html>
