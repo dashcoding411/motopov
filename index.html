@@ -7,773 +7,1296 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-
-:root{
-  --bg:       #070707;
-  --bg2:      #0f0f0f;
-  --bg3:      #161616;
-  --white:    #FFFFFF;
-  --g1:       #9A9A9A;
-  --g2:       #4A4A4A;
-  --g3:       #1E1E1E;
-  --red:      #FF3200;
-  --red-dim:  rgba(255,50,0,0.12);
-}
-
+:root{--bg:#070707;--bg2:#0f0f0f;--bg3:#161616;--white:#FFFFFF;--g1:#9A9A9A;--g2:#4A4A4A;--g3:#1E1E1E;--red:#FF3200;}
 html{scroll-behavior:smooth;}
-
-body{
-  background:var(--bg);
-  color:var(--white);
-  font-family:'Inter',sans-serif;
-  font-weight:300;
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-}
-
-/* ── NAV ── */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:200;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:22px 52px;
-  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
-  background:rgba(7,7,7,0.6);
-  border-bottom:1px solid rgba(255,255,255,0.05);
-  transition:background .4s;
-}
+body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#0f0f0f}::-webkit-scrollbar-thumb{background:#282828;border-radius:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:18px 52px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);background:rgba(7,7,7,0.6);border-bottom:1px solid rgba(255,255,255,0.05);transition:background .4s;}
 nav.solid{background:rgba(7,7,7,0.96);}
-
-.nav-logo{
-  font-family:'Barlow Condensed',sans-serif;
-  font-weight:900;font-size:17px;letter-spacing:.15em;
-  color:var(--white);text-decoration:none;
-}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:17px;letter-spacing:.15em;color:var(--white);text-decoration:none;cursor:pointer;}
 .nav-logo em{font-style:normal;color:var(--red);}
-
-.nav-links{list-style:none;display:flex;gap:36px;align-items:center;}
-.nav-links a{
-  color:var(--g1);text-decoration:none;
-  font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
-  transition:color .25s;
-}
+.nav-links{list-style:none;display:flex;gap:28px;align-items:center;}
+.nav-links a{color:var(--g1);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:color .25s;cursor:pointer;}
 .nav-links a:hover{color:var(--white);}
-.nav-links .cta a{
-  color:var(--white);
-  border:1px solid rgba(255,255,255,0.25);
-  padding:8px 20px;border-radius:100px;
-  transition:all .25s;
-}
+.nav-links .cta a{color:var(--white);border:1px solid rgba(255,255,255,0.25);padding:7px 18px;border-radius:100px;transition:all .25s;}
 .nav-links .cta a:hover{background:var(--white);color:var(--bg);}
+.nav-links a.active{color:var(--white);}
+.nav-links a.nav-highlight{color:var(--red)!important;border:1px solid var(--red);padding:7px 18px;border-radius:100px;}
+.nav-links a.nav-highlight:hover{background:var(--red);color:#fff;}
 
-/* ── HERO ── */
-.hero{
-  min-height:100svh;
-  position:relative;
-  display:flex;flex-direction:column;justify-content:flex-end;
-  padding:0 52px 80px;
-  overflow:hidden;
-}
-
-/* cinematic dark background layers */
-.hero-bg{
-  position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse 55% 70% at 72% 45%, rgba(255,50,0,.11) 0%, transparent 65%),
-    radial-gradient(ellipse 40% 40% at 20% 70%, rgba(255,80,0,.05) 0%, transparent 60%),
-    linear-gradient(160deg,#070707 0%,#0d0808 45%,#070707 100%);
-}
-
-/* subtle grid lines for the futuristic/techy feel */
-.hero-grid{
-  position:absolute;inset:0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
-  background-size:90px 90px;
-  mask-image:linear-gradient(to bottom,transparent 0%,black 30%,black 70%,transparent 100%);
-}
-
-/* abstract speed-line: a single angled bright streak */
-.hero-streak{
-  position:absolute;
-  top:18%;right:8%;
-  width:1px;height:55%;
-  background:linear-gradient(to bottom,transparent,rgba(255,50,0,.35),transparent);
-  transform:rotate(-12deg);
-  pointer-events:none;
-}
-.hero-streak::after{
-  content:'';position:absolute;left:-6px;top:0;
-  width:12px;height:100%;
-  background:linear-gradient(to bottom,transparent,rgba(255,50,0,.06),transparent);
-  filter:blur(6px);
-}
-
-/* big ambient glow */
-.hero-orb{
-  position:absolute;right:22%;top:50%;
-  transform:translateY(-50%);
-  width:700px;height:700px;
-  background:radial-gradient(circle,rgba(255,50,0,.13) 0%,rgba(255,80,0,.05) 35%,transparent 70%);
-  border-radius:50%;
-  animation:orb 5s ease-in-out infinite;
-  pointer-events:none;
-}
+.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:0 52px 80px;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 55% 70% at 72% 45%,rgba(255,50,0,.11) 0%,transparent 65%),radial-gradient(ellipse 40% 40% at 20% 70%,rgba(255,80,0,.05) 0%,transparent 60%),linear-gradient(160deg,#070707 0%,#0d0808 45%,#070707 100%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:90px 90px;mask-image:linear-gradient(to bottom,transparent 0%,black 30%,black 70%,transparent 100%);}
+.hero-orb{position:absolute;right:22%;top:50%;transform:translateY(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(255,50,0,.13) 0%,rgba(255,80,0,.05) 35%,transparent 70%);border-radius:50%;animation:orb 5s ease-in-out infinite;pointer-events:none;}
 @keyframes orb{0%,100%{transform:translateY(-50%) scale(1);}50%{transform:translateY(-50%) scale(1.08);}}
-
+.hero-streak{position:absolute;top:18%;right:8%;width:1px;height:55%;background:linear-gradient(to bottom,transparent,rgba(255,50,0,.35),transparent);transform:rotate(-12deg);pointer-events:none;}
 .hero-content{position:relative;z-index:2;max-width:840px;}
-
-.hero-eyebrow{
-  display:flex;align-items:center;gap:12px;
-  font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;
-  color:var(--red);margin-bottom:28px;
-}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--red);margin-bottom:28px;}
 .hero-eyebrow .line{display:block;width:28px;height:1px;background:var(--red);}
-
-.hero-title{
-  font-family:'Barlow Condensed',sans-serif;
-  font-weight:900;
-  font-size:clamp(78px,11vw,162px);
-  line-height:.88;
-  letter-spacing:-.025em;
-  text-transform:uppercase;
-  margin-bottom:36px;
-}
-.hero-title .outline{
-  display:block;
-  color:transparent;
-  -webkit-text-stroke:1px rgba(255,255,255,.22);
-}
-
-.hero-sub{
-  font-size:16px;font-weight:300;line-height:1.75;
-  color:var(--g1);max-width:380px;margin-bottom:52px;
-}
-
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(78px,11vw,162px);line-height:.88;letter-spacing:-.025em;text-transform:uppercase;margin-bottom:36px;}
+.hero-title .outline{display:block;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);}
+.hero-sub{font-size:16px;font-weight:300;line-height:1.75;color:var(--g1);max-width:380px;margin-bottom:52px;}
 .hero-cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
-
-.btn-pill{
-  display:inline-block;padding:14px 36px;
-  font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
-  border-radius:100px;text-decoration:none;transition:all .3s;
-}
+.btn-pill{display:inline-block;padding:14px 36px;font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;border-radius:100px;text-decoration:none;transition:all .3s;}
 .btn-pill.solid{background:var(--white);color:var(--bg);}
 .btn-pill.solid:hover{background:var(--red);color:var(--white);transform:translateY(-2px);}
-.btn-pill.ghost{
-  color:var(--g1);
-  border:1px solid var(--g2);
-  display:inline-flex;align-items:center;gap:8px;
-}
+.btn-pill.ghost{color:var(--g1);border:1px solid var(--g2);display:inline-flex;align-items:center;gap:8px;}
 .btn-pill.ghost:hover{border-color:var(--white);color:var(--white);}
-.btn-pill.ghost svg{transition:transform .3s;}
-.btn-pill.ghost:hover svg{transform:translateX(3px);}
-
-.hero-scroll{
-  position:absolute;bottom:40px;right:52px;
-  display:flex;flex-direction:column;align-items:center;gap:8px;
-  color:var(--g2);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
-  z-index:2;
-}
+.btn-pill.red{background:var(--red);color:#fff;}
+.btn-pill.red:hover{background:#e02c00;transform:translateY(-2px);}
+.hero-scroll{position:absolute;bottom:40px;right:52px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--g2);font-size:10px;letter-spacing:.2em;text-transform:uppercase;z-index:2;}
 .scroll-bar{width:1px;height:44px;background:linear-gradient(to bottom,var(--g2),transparent);animation:sb 2.2s ease-in-out infinite;}
 @keyframes sb{0%{transform:scaleY(0);transform-origin:top;}55%{transform:scaleY(1);transform-origin:top;}56%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
 
-/* ── STATS BAND ── */
-.stats-band{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  border-top:1px solid var(--g3);border-bottom:1px solid var(--g3);
-}
-.stat{
-  padding:44px 52px;border-right:1px solid var(--g3);
-  position:relative;overflow:hidden;
-}
+.stats-band{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--g3);border-bottom:1px solid var(--g3);}
+.stat{padding:44px 52px;border-right:1px solid var(--g3);position:relative;overflow:hidden;}
 .stat:last-child{border-right:none;}
-.stat::after{
-  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
-  background:var(--red);transform:scaleX(0);transform-origin:left;
-  transition:transform .5s ease;
-}
+.stat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s ease;}
 .stat:hover::after{transform:scaleX(1);}
-.stat-n{
-  font-family:'Barlow Condensed',sans-serif;
-  font-weight:900;font-size:62px;line-height:1;
-  color:var(--white);
-}
+.stat-n{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:62px;line-height:1;}
 .stat-n sup{font-size:.35em;color:var(--red);vertical-align:super;margin-left:2px;}
-.stat-l{
-  font-size:11px;font-weight:400;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--g1);margin-top:6px;
-}
+.stat-l{font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--g1);margin-top:6px;}
 
-/* ── SECTION COMMON ── */
 section{padding:120px 52px;}
-
-.sec-label{
-  font-size:11px;font-weight:500;letter-spacing:.28em;
-  text-transform:uppercase;color:var(--red);margin-bottom:18px;
-  display:flex;align-items:center;gap:12px;
-}
+.sec-label{font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--red);margin-bottom:18px;display:flex;align-items:center;gap:12px;}
 .sec-label::before{content:'___';font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.06em;}
-
-.sec-title{
-  font-family:'Barlow Condensed',sans-serif;
-  font-weight:900;text-transform:uppercase;
-  font-size:clamp(44px,5.5vw,80px);line-height:.95;letter-spacing:-.01em;
-}
-
-.sec-head{
-  display:flex;align-items:flex-end;justify-content:space-between;
-  margin-bottom:64px;
-}
-
-.sec-link{
-  color:var(--g1);text-decoration:none;
-  font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
-  border-bottom:1px solid var(--g2);padding-bottom:2px;
-  transition:all .25s;white-space:nowrap;
-}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(44px,5.5vw,80px);line-height:.95;letter-spacing:-.01em;}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:64px;}
+.sec-link{color:var(--g1);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--g2);padding-bottom:2px;transition:all .25s;white-space:nowrap;}
 .sec-link:hover{color:var(--white);border-color:var(--white);}
 
-/* ── PORTFOLIO GRID ── */
-.pg{
-  display:grid;
-  grid-template-columns:repeat(12,1fr);
-  grid-auto-rows:auto;
-  gap:10px;
-}
-
+.pg{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;}
 .pi{position:relative;overflow:hidden;cursor:pointer;background:var(--bg3);}
-/* layout assignments */
-.pi:nth-child(1){grid-column:span 8;}
-.pi:nth-child(2){grid-column:span 4;}
-.pi:nth-child(3){grid-column:span 4;}
-.pi:nth-child(4){grid-column:span 4;}
-.pi:nth-child(5){grid-column:span 4;}
-
-.pi-inner{
-  width:100%;position:relative;overflow:hidden;
-  min-height:300px;
-}
+.pi:nth-child(1){grid-column:span 8;}.pi:nth-child(2){grid-column:span 4;}.pi:nth-child(3){grid-column:span 4;}.pi:nth-child(4){grid-column:span 4;}.pi:nth-child(5){grid-column:span 4;}
+.pi-inner{width:100%;position:relative;overflow:hidden;min-height:300px;}
 .pi:nth-child(1) .pi-inner{min-height:520px;}
-
-/* CSS art placeholders – cinematic automotive */
-.art{
-  position:absolute;inset:0;
-  transition:transform .7s cubic-bezier(.25,.46,.45,.94);
-}
+.art{position:absolute;inset:0;transition:transform .7s cubic-bezier(.25,.46,.45,.94);}
 .pi:hover .art{transform:scale(1.05);}
-
-.art-1{
-  background:
-    radial-gradient(ellipse 60% 80% at 65% 45%,rgba(255,60,0,.22) 0%,transparent 55%),
-    radial-gradient(ellipse 30% 40% at 20% 80%,rgba(255,100,0,.08) 0%,transparent 45%),
-    linear-gradient(135deg,#080303 0%,#150800 40%,#1f0d00 65%,#0a0404 100%);
-}
-.art-1::before{
-  content:'';position:absolute;inset:0;
-  background:
-    repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0px,rgba(255,255,255,.015) 1px,transparent 1px,transparent 80px),
-    repeating-linear-gradient(180deg,rgba(255,255,255,.015) 0px,rgba(255,255,255,.015) 1px,transparent 1px,transparent 80px);
-}
-.art-2{
-  background:
-    radial-gradient(ellipse 50% 60% at 40% 55%,rgba(80,120,255,.1) 0%,transparent 60%),
-    radial-gradient(ellipse 40% 40% at 80% 30%,rgba(255,50,0,.08) 0%,transparent 50%),
-    linear-gradient(200deg,#04050f 0%,#080c1c 55%,#060808 100%);
-}
-.art-3{
-  background:
-    radial-gradient(ellipse 70% 60% at 50% 60%,rgba(255,70,0,.16) 0%,transparent 58%),
-    linear-gradient(150deg,#090404 0%,#1a0900 50%,#0a0606 100%);
-}
-.art-3::after{
-  content:'';position:absolute;
-  bottom:0;left:0;right:0;height:40%;
-  background:linear-gradient(to top,rgba(0,0,0,.7),transparent);
-}
-.art-4{
-  background:
-    radial-gradient(ellipse 55% 70% at 70% 40%,rgba(255,50,0,.18) 0%,transparent 55%),
-    linear-gradient(110deg,#08050a 0%,#12080a 50%,#080508 100%);
-}
-.art-5{
-  background:
-    radial-gradient(ellipse 60% 60% at 30% 50%,rgba(100,90,255,.1) 0%,transparent 55%),
-    radial-gradient(ellipse 40% 40% at 80% 70%,rgba(255,60,0,.1) 0%,transparent 50%),
-    linear-gradient(170deg,#050508 0%,#0a0810 55%,#080808 100%);
-}
-
-/* speed-line overlays on some cells */
-.art-1::after{
-  content:'';position:absolute;
-  top:0;right:15%;bottom:0;
-  width:1px;
-  background:linear-gradient(to bottom,transparent 0%,rgba(255,70,0,.4) 40%,rgba(255,70,0,.4) 60%,transparent 100%);
-  filter:blur(1px);
-}
-
-/* hoverable overlay info */
-.pi-ov{
-  position:absolute;inset:0;z-index:4;
-  display:flex;flex-direction:column;justify-content:flex-end;
-  padding:24px 28px;
-  background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 55%);
-  opacity:0;transition:opacity .4s ease;
-}
+.art-1{background:radial-gradient(ellipse 60% 80% at 65% 45%,rgba(255,60,0,.22) 0%,transparent 55%),radial-gradient(ellipse 30% 40% at 20% 80%,rgba(255,100,0,.08) 0%,transparent 45%),linear-gradient(135deg,#080303 0%,#150800 40%,#1f0d00 65%,#0a0404 100%);}
+.art-2{background:radial-gradient(ellipse 50% 60% at 40% 55%,rgba(80,120,255,.1) 0%,transparent 60%),linear-gradient(200deg,#04050f 0%,#080c1c 55%,#060808 100%);}
+.art-3{background:radial-gradient(ellipse 70% 60% at 50% 60%,rgba(255,70,0,.16) 0%,transparent 58%),linear-gradient(150deg,#090404 0%,#1a0900 50%,#0a0606 100%);}
+.art-4{background:radial-gradient(ellipse 55% 70% at 70% 40%,rgba(255,50,0,.18) 0%,transparent 55%),linear-gradient(110deg,#08050a 0%,#12080a 50%,#080508 100%);}
+.art-5{background:radial-gradient(ellipse 60% 60% at 30% 50%,rgba(100,90,255,.1) 0%,transparent 55%),linear-gradient(170deg,#050508 0%,#0d0820 55%,#080808 100%);}
+.pi-ov{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 28px;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 55%);opacity:0;transition:opacity .4s ease;}
 .pi:hover .pi-ov{opacity:1;}
 .pi-cat{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:4px;}
 .pi-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;letter-spacing:.04em;}
-
-/* SVG vehicle silhouette inside each cell */
-.vi{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;
-  pointer-events:none;
-}
+.vi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;pointer-events:none;}
 .vi svg{opacity:.07;width:45%;max-width:200px;}
 
-/* ── SERVICES ── */
-.svc-section{
-  background:var(--bg2);
-  border-top:1px solid var(--g3);border-bottom:1px solid var(--g3);
-  padding:0;
-}
+.svc-section{background:var(--bg2);border-top:1px solid var(--g3);border-bottom:1px solid var(--g3);}
 .svc-head{padding:80px 52px 48px;}
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);}
-
-.svc-card{
-  padding:52px;border-right:1px solid var(--g3);
-  position:relative;overflow:hidden;transition:background .35s;
-}
+.svc-card{padding:52px;border-right:1px solid var(--g3);position:relative;overflow:hidden;transition:background .35s;}
 .svc-card:last-child{border-right:none;}
-.svc-card::after{
-  content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s;
-}
+.svc-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
 .svc-card:hover::after{transform:scaleX(1);}
 .svc-card:hover{background:rgba(255,50,0,.04);}
-
-.svc-num{
-  font-family:'Barlow Condensed',sans-serif;font-weight:700;
-  font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:36px;
-}
+.svc-num{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:36px;}
 .svc-ico{color:var(--g2);margin-bottom:24px;}
-.svc-name{
-  font-family:'Barlow Condensed',sans-serif;font-weight:900;
-  font-size:36px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:16px;
-}
+.svc-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:36px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:16px;}
 .svc-desc{font-size:14px;font-weight:300;color:var(--g1);line-height:1.75;}
-.svc-foot{height:80px;}
 
-/* ── ABOUT ── */
 .about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
-
 .about-vis{position:relative;height:520px;}
-.about-art{
-  position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse 60% 70% at 55% 45%,rgba(255,55,0,.18) 0%,transparent 60%),
-    linear-gradient(135deg,#0a0303 0%,#1c0900 50%,#0a0404 100%);
-  overflow:hidden;
-}
-.about-art::before{
-  content:'';position:absolute;inset:0;
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 1px,transparent 90px),
-    repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 1px,transparent 90px);
-}
-.about-tag{
-  position:absolute;bottom:28px;right:-1px;
-  background:var(--red);padding:18px 28px;z-index:4;
-}
+.about-art{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 55% 45%,rgba(255,55,0,.18) 0%,transparent 60%),linear-gradient(135deg,#0a0303 0%,#1c0900 50%,#0a0404 100%);overflow:hidden;}
+.about-tag{position:absolute;bottom:28px;right:-1px;background:var(--red);padding:18px 28px;z-index:4;}
 .about-tag h3{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:18px;letter-spacing:.12em;}
-.about-tag p{font-size:10px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin-top:3px;}
-
+.about-tag p{font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin-top:3px;}
 .triple{display:flex;gap:5px;margin-bottom:24px;}
 .triple span{display:block;width:28px;height:2px;background:var(--red);}
-
-.about-text h2{
-  font-family:'Barlow Condensed',sans-serif;font-weight:900;
-  font-size:clamp(40px,4.5vw,64px);text-transform:uppercase;
-  line-height:.95;letter-spacing:-.01em;margin-bottom:32px;
-}
+.about-text h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(40px,4.5vw,64px);text-transform:uppercase;line-height:.95;margin-bottom:32px;}
 .about-text p{font-size:15px;font-weight:300;color:var(--g1);line-height:1.8;margin-bottom:18px;}
 .about-text p strong{color:var(--white);font-weight:500;}
-
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px;}
-.tag{
-  display:inline-block;padding:6px 16px;
-  border:1px solid var(--g3);border-radius:100px;
-  font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--g1);transition:all .25s;
-}
+.tag{display:inline-block;padding:6px 16px;border:1px solid var(--g3);border-radius:100px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--g1);transition:all .25s;}
 .tag:hover{border-color:var(--red);color:var(--red);}
 
-/* ── CONTACT ── */
-.contact-sec{
-  text-align:center;position:relative;overflow:hidden;
-  padding:150px 52px;
-}
-.contact-sec::before{
-  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  width:900px;height:900px;
-  background:radial-gradient(circle,rgba(255,50,0,.09) 0%,transparent 65%);
-  pointer-events:none;
-}
-.contact-title{
-  font-family:'Barlow Condensed',sans-serif;font-weight:900;
-  font-size:clamp(64px,9vw,140px);text-transform:uppercase;
-  line-height:.88;letter-spacing:-.025em;
-  margin-bottom:36px;position:relative;
-}
-.contact-title .out{
-  display:block;color:transparent;
-  -webkit-text-stroke:1px rgba(255,255,255,.18);
-}
-.contact-sub{
-  font-size:16px;font-weight:300;color:var(--g1);
-  max-width:380px;margin:0 auto 52px;line-height:1.7;
-}
+.booking-section{background:var(--bg2);border-top:1px solid var(--g3);}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-field{display:flex;flex-direction:column;gap:8px;}
+.form-field label{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--g1);}
+.form-field input,.form-field select,.form-field textarea{background:var(--bg3);border:1px solid var(--g3);border-radius:6px;padding:12px 16px;color:var(--white);font-size:14px;font-family:'Inter',sans-serif;font-weight:300;transition:border-color .2s;outline:none;width:100%;}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--red);}
+.form-field select option{background:var(--bg3);}
+.form-field.full{grid-column:1/-1;}
+.form-field textarea{resize:vertical;min-height:100px;}
+#booking-msg{display:none;padding:14px 20px;border-radius:8px;font-size:13px;font-weight:500;margin-top:8px;}
+#booking-msg.ok{background:rgba(0,200,100,.1);border:1px solid rgba(0,200,100,.3);color:#00c864;}
+#booking-msg.err{background:rgba(255,50,0,.1);border:1px solid rgba(255,50,0,.3);color:var(--red);}
+
+.contact-sec{text-align:center;position:relative;overflow:hidden;padding:150px 52px;}
+.contact-sec::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:900px;height:900px;background:radial-gradient(circle,rgba(255,50,0,.09) 0%,transparent 65%);pointer-events:none;}
+.contact-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(64px,9vw,140px);text-transform:uppercase;line-height:.88;letter-spacing:-.025em;margin-bottom:36px;position:relative;}
+.contact-title .out{display:block;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.18);}
+.contact-sub{font-size:16px;font-weight:300;color:var(--g1);max-width:380px;margin:0 auto 52px;line-height:1.7;}
 .contact-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
 
-/* ── FOOTER ── */
-footer{
-  padding:28px 52px;
-  border-top:1px solid var(--g3);
-  display:flex;align-items:center;justify-content:space-between;
-}
+footer{padding:28px 52px;border-top:1px solid var(--g3);display:flex;align-items:center;justify-content:space-between;}
 .ft-logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:14px;letter-spacing:.15em;color:var(--g2);}
 .ft-logo em{font-style:normal;color:var(--red);}
 .ft-copy{font-size:12px;color:var(--g2);}
 .ft-ig{font-size:12px;color:var(--g2);text-decoration:none;transition:color .25s;}
 .ft-ig:hover{color:var(--g1);}
 
-/* ── REVEAL ANIMATIONS ── */
+.ec-card{background:var(--bg2);border:1px solid var(--g3);border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .3s,border-color .3s;}
+.ec-card:hover{transform:translateY(-4px);border-color:var(--g2);}
+.gc:hover .go{opacity:1!important}
+.gc:hover canvas{transform:scale(1.04)!important}
+.bth:hover{opacity:.82!important;transform:translateY(-1px)!important}
+.sc:hover{color:#fff!important;border-color:#fff!important}
+.fb:hover{color:#fff!important}
+
 .r{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.25,.46,.45,.94),transform .8s cubic-bezier(.25,.46,.45,.94);}
 .r.on{opacity:1;transform:none;}
-.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}.d4{transition-delay:.4s;}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-/* ── RESPONSIVE ── */
 @media(max-width:1024px){
-  nav{padding:18px 28px;}
-  section{padding:80px 28px;}
-  .hero{padding:0 28px 64px;}
+  nav{padding:16px 24px;}
+  .hero{padding:0 24px 64px;}
+  section{padding:80px 24px;}
   .stats-band{grid-template-columns:repeat(2,1fr);}
   .stat:nth-child(2){border-right:none;}
-  .stat:nth-child(3){border-top:1px solid var(--g3);}
-  .stat:nth-child(4){border-top:1px solid var(--g3);}
-  .svc-grid{grid-template-columns:1fr;} 
+  .svc-grid{grid-template-columns:1fr;}
   .svc-card{border-right:none;border-bottom:1px solid var(--g3);}
-  .svc-card:last-child{border-bottom:none;}
-  .svc-head{padding:64px 28px 40px;}
-  .svc-card{padding:44px 28px;}
+  .svc-head{padding:64px 24px 40px;}
+  .svc-card{padding:44px 24px;}
   .about-wrap{grid-template-columns:1fr;gap:48px;}
   .about-vis{height:320px;}
   .about-tag{right:0;}
+  .booking-grid{grid-template-columns:1fr;}
   footer{flex-direction:column;gap:12px;text-align:center;}
-}
-@media(max-width:768px){
-  .nav-links{display:none;}
   .pg{grid-template-columns:1fr 1fr;}
   .pi{grid-column:span 1!important;}
   .pi:nth-child(1) .pi-inner{min-height:280px;}
   .sec-head{flex-direction:column;align-items:flex-start;gap:24px;}
-  .hero-scroll{display:none;}
-}
-@media(prefers-reduced-motion:reduce){
-  .r,.art,.orb,.scroll-bar{transition:none;animation:none;}
+  .nav-links{display:none;}
 }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav id="nav">
-  <a href="#" class="nav-logo">MOTO<em>___</em>POV</a>
+  <a class="nav-logo" onclick="switchTab('portfolio')">MOTO<em>___</em>POV</a>
   <ul class="nav-links">
-    <li><a href="#work">Work</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#about">About</a></li>
-    <li class="cta"><a href="#contact">Book a Shoot</a></li>
+    <li><a id="nav-home" onclick="switchTab('portfolio')">Work</a></li>
+    <li><a onclick="switchTab('portfolio','booking')">Book</a></li>
+    <li><a onclick="switchTab('portfolio','about')">About</a></li>
+    <li><a id="nav-delivery" onclick="switchTab('deliveries')" class="nav-highlight">Find My Photos</a></li>
+    <li class="cta"><a onclick="switchTab('portfolio','contact')">Get in Touch</a></li>
   </ul>
 </nav>
 
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-orb"></div>
-  <div class="hero-streak"></div>
+<div id="portfolio-view">
 
+<section class="hero" id="home">
+  <div class="hero-bg"></div><div class="hero-grid"></div><div class="hero-orb"></div><div class="hero-streak"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow"><span class="line"></span>Motorsport Photography</div>
-    <h1 class="hero-title">
-      Through<br>
-      <span class="outline">the Lens.</span>
-    </h1>
+    <div class="hero-eyebrow"><span class="line"></span>Motorsport Photography · Brisbane</div>
+    <h1 class="hero-title">Through<br><span class="outline">the Lens.</span></h1>
     <p class="hero-sub">Motorcycles. Supercars. The machines built to move faster than your eyes can follow — captured frame-perfect.</p>
     <div class="hero-cta">
       <a href="#work" class="btn-pill solid">View Work</a>
-      <a href="https://www.instagram.com/moto___pov/" target="_blank" class="btn-pill ghost">
-        @moto___pov
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
+      <a onclick="switchTab('deliveries')" class="btn-pill red" style="cursor:pointer;">Find My Photos</a>
+      <a href="https://www.instagram.com/moto___pov/" target="_blank" class="btn-pill ghost">@moto___pov →</a>
     </div>
   </div>
-
-  <div class="hero-scroll">
-    <div class="scroll-bar"></div>
-    Scroll
-  </div>
+  <div class="hero-scroll"><div class="scroll-bar"></div>Scroll</div>
 </section>
 
-<!-- STATS -->
 <div class="stats-band">
-  <div class="stat r">
-    <div class="stat-n">500<sup>+</sup></div>
-    <div class="stat-l">Machines Captured</div>
-  </div>
-  <div class="stat r d1">
-    <div class="stat-n">4<sup>K</sup></div>
-    <div class="stat-l">Instagram Followers</div>
-  </div>
-  <div class="stat r d2">
-    <div class="stat-n">3<sup>+</sup></div>
-    <div class="stat-l">Years On The Road</div>
-  </div>
-  <div class="stat r d3">
-    <div class="stat-n">100<sup>%</sup></div>
-    <div class="stat-l">Passion Driven</div>
-  </div>
+  <div class="stat r"><div class="stat-n">500<sup>+</sup></div><div class="stat-l">Machines Captured</div></div>
+  <div class="stat r d1"><div class="stat-n">4<sup>K</sup></div><div class="stat-l">Instagram Followers</div></div>
+  <div class="stat r d2"><div class="stat-n">3<sup>+</sup></div><div class="stat-l">Years On The Road</div></div>
+  <div class="stat r d3"><div class="stat-n">100<sup>%</sup></div><div class="stat-l">Passion Driven</div></div>
 </div>
 
-<!-- WORK -->
 <section id="work">
   <div class="sec-head r">
-    <div>
-      <div class="sec-label">Portfolio</div>
-      <h2 class="sec-title">Selected<br>Work</h2>
-    </div>
+    <div><div class="sec-label">Portfolio</div><h2 class="sec-title">Selected<br>Work</h2></div>
     <a href="https://www.instagram.com/moto___pov/" target="_blank" class="sec-link">View on Instagram</a>
   </div>
-
   <div class="pg">
-    <!-- Large hero cell -->
-    <div class="pi r">
-      <div class="pi-inner">
-        <div class="art art-1"></div>
-        <div class="vi">
-          <svg viewBox="0 0 120 70" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
-            <circle cx="22" cy="52" r="14" fill="none"/>
-            <circle cx="98" cy="52" r="14" fill="none"/>
-            <path d="M22 38 L38 20 L72 20 L84 38 L98 38"/>
-            <path d="M58 20 L52 10 L78 10 L84 20"/>
-            <path d="M38 38 L22 38"/>
-          </svg>
-        </div>
-        <div class="pi-ov">
-          <div class="pi-cat">Motorcycle</div>
-          <div class="pi-name">Full Send</div>
-        </div>
-      </div>
-    </div>
-    <!-- Small cell 2 -->
-    <div class="pi r d1">
-      <div class="pi-inner">
-        <div class="art art-2"></div>
-        <div class="vi">
-          <svg viewBox="0 0 140 70" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
-            <rect x="8" y="26" width="124" height="28" rx="5" fill="none"/>
-            <path d="M24 26 L36 10 L104 10 L116 26"/>
-            <circle cx="34" cy="54" r="10" fill="none"/>
-            <circle cx="106" cy="54" r="10" fill="none"/>
-          </svg>
-        </div>
-        <div class="pi-ov">
-          <div class="pi-cat">Supercar</div>
-          <div class="pi-name">Night Run</div>
-        </div>
-      </div>
-    </div>
-    <!-- Small cell 3 -->
-    <div class="pi r d2">
-      <div class="pi-inner">
-        <div class="art art-3"></div>
-        <div class="vi">
-          <svg viewBox="0 0 120 70" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
-            <circle cx="22" cy="52" r="14" fill="none"/>
-            <circle cx="98" cy="52" r="14" fill="none"/>
-            <path d="M22 38 L38 20 L72 20 L84 38 L98 38"/>
-          </svg>
-        </div>
-        <div class="pi-ov">
-          <div class="pi-cat">Track Day</div>
-          <div class="pi-name">Apex Seeker</div>
-        </div>
-      </div>
-    </div>
-    <!-- Small cell 4 -->
-    <div class="pi r d1">
-      <div class="pi-inner">
-        <div class="art art-4"></div>
-        <div class="vi">
-          <svg viewBox="0 0 140 70" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
-            <rect x="8" y="26" width="124" height="28" rx="5" fill="none"/>
-            <path d="M24 26 L36 10 L104 10 L116 26"/>
-            <circle cx="34" cy="54" r="10" fill="none"/>
-            <circle cx="106" cy="54" r="10" fill="none"/>
-          </svg>
-        </div>
-        <div class="pi-ov">
-          <div class="pi-cat">Supercar</div>
-          <div class="pi-name">Golden Hour</div>
-        </div>
-      </div>
-    </div>
-    <!-- Small cell 5 -->
-    <div class="pi r d2">
-      <div class="pi-inner">
-        <div class="art art-5"></div>
-        <div class="vi">
-          <svg viewBox="0 0 120 70" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
-            <circle cx="22" cy="52" r="14" fill="none"/>
-            <circle cx="98" cy="52" r="14" fill="none"/>
-            <path d="M22 38 L38 20 L72 20 L84 38 L98 38"/>
-            <path d="M58 20 L52 10 L78 10 L84 20"/>
-          </svg>
-        </div>
-        <div class="pi-ov">
-          <div class="pi-cat">Editorial</div>
-          <div class="pi-name">Dusk Rider</div>
-        </div>
-      </div>
-    </div>
+    <div class="pi r"><div class="pi-inner"><div class="art art-1"></div><div class="vi"><svg viewBox="0 0 120 70" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="22" cy="52" r="14" fill="none"/><circle cx="98" cy="52" r="14" fill="none"/><path d="M22 38 L38 20 L72 20 L84 38 L98 38"/><path d="M58 20 L52 10 L78 10 L84 20"/><path d="M38 38 L22 38"/></svg></div><div class="pi-ov"><div class="pi-cat">Motorcycle</div><div class="pi-name">Full Send</div></div></div></div>
+    <div class="pi r d1"><div class="pi-inner"><div class="art art-2"></div><div class="vi"><svg viewBox="0 0 140 70" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><rect x="8" y="26" width="124" height="28" rx="5" fill="none"/><path d="M24 26 L36 10 L104 10 L116 26"/><circle cx="34" cy="54" r="10" fill="none"/><circle cx="106" cy="54" r="10" fill="none"/></svg></div><div class="pi-ov"><div class="pi-cat">Supercar</div><div class="pi-name">Night Run</div></div></div></div>
+    <div class="pi r d2"><div class="pi-inner"><div class="art art-3"></div><div class="vi"><svg viewBox="0 0 120 70" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="22" cy="52" r="14" fill="none"/><circle cx="98" cy="52" r="14" fill="none"/><path d="M22 38 L38 20 L72 20 L84 38 L98 38"/></svg></div><div class="pi-ov"><div class="pi-cat">Track Day</div><div class="pi-name">Apex Seeker</div></div></div></div>
+    <div class="pi r d1"><div class="pi-inner"><div class="art art-4"></div><div class="vi"><svg viewBox="0 0 140 70" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><rect x="8" y="26" width="124" height="28" rx="5" fill="none"/><path d="M24 26 L36 10 L104 10 L116 26"/><circle cx="34" cy="54" r="10" fill="none"/><circle cx="106" cy="54" r="10" fill="none"/></svg></div><div class="pi-ov"><div class="pi-cat">Supercar</div><div class="pi-name">Golden Hour</div></div></div></div>
+    <div class="pi r d2"><div class="pi-inner"><div class="art art-5"></div><div class="vi"><svg viewBox="0 0 120 70" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="22" cy="52" r="14" fill="none"/><circle cx="98" cy="52" r="14" fill="none"/><path d="M22 38 L38 20 L72 20 L84 38 L98 38"/><path d="M58 20 L52 10 L78 10 L84 20"/></svg></div><div class="pi-ov"><div class="pi-cat">Editorial</div><div class="pi-name">Dusk Rider</div></div></div></div>
   </div>
 </section>
 
-<!-- SERVICES -->
 <div class="svc-section" id="services">
-  <div class="svc-head">
-    <div class="sec-label r">What I Do</div>
-    <h2 class="sec-title r">Services</h2>
-  </div>
+  <div class="svc-head"><div class="sec-label r">What I Do</div><h2 class="sec-title r">Services</h2></div>
   <div class="svc-grid">
-    <div class="svc-card r">
-      <div class="svc-num">01</div>
-      <div class="svc-ico">
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-          <circle cx="9" cy="30" r="7" fill="none"/>
-          <circle cx="31" cy="30" r="7" fill="none"/>
-          <path d="M9 23 L14 13 L26 13 L31 23 L31 23"/>
-          <path d="M20 13 L18 7 L28 7 L31 13"/>
-          <path d="M14 23 L9 23"/>
-        </svg>
-      </div>
-      <div class="svc-name">Motorcycle<br>Shoots</div>
-      <p class="svc-desc">Sportbikes, nakeds, cruisers, scramblers — every machine has a story. I find the angle that makes it electric.</p>
-    </div>
-    <div class="svc-card r d1">
-      <div class="svc-num">02</div>
-      <div class="svc-ico">
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-          <rect x="3" y="19" width="34" height="13" rx="3" fill="none"/>
-          <path d="M7 19 L12 9 L28 9 L33 19"/>
-          <circle cx="10" cy="32" r="5" fill="none"/>
-          <circle cx="30" cy="32" r="5" fill="none"/>
-        </svg>
-      </div>
-      <div class="svc-name">Supercar<br>Shoots</div>
-      <p class="svc-desc">Exotics, hypercars, classics. Static or rolling — engineered to create images as sharp as the machines themselves.</p>
-    </div>
-    <div class="svc-card r d2">
-      <div class="svc-num">03</div>
-      <div class="svc-ico">
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-          <rect x="6" y="8" width="28" height="22" rx="2" fill="none"/>
-          <circle cx="20" cy="19" r="6" fill="none"/>
-          <path d="M6 33 L34 33"/>
-          <circle cx="9" cy="11" r="1.5" fill="currentColor" stroke="none"/>
-        </svg>
-      </div>
-      <div class="svc-name">Content<br>&amp; Editorial</div>
-      <p class="svc-desc">Social content, brand campaigns, and editorial features — visual storytelling built for platforms that demand quality.</p>
-    </div>
+    <div class="svc-card r"><div class="svc-num">01</div><div class="svc-ico"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="30" r="7" fill="none"/><circle cx="31" cy="30" r="7" fill="none"/><path d="M9 23 L14 13 L26 13 L31 23 L31 23"/><path d="M20 13 L18 7 L28 7 L31 13"/><path d="M14 23 L9 23"/></svg></div><div class="svc-name">Motorcycle<br>Shoots</div><p class="svc-desc">Sportbikes, nakeds, cruisers, scramblers — every machine has a story. I find the angle that makes it electric.</p></div>
+    <div class="svc-card r d1"><div class="svc-num">02</div><div class="svc-ico"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="19" width="34" height="13" rx="3" fill="none"/><path d="M7 19 L12 9 L28 9 L33 19"/><circle cx="10" cy="32" r="5" fill="none"/><circle cx="30" cy="32" r="5" fill="none"/></svg></div><div class="svc-name">Supercar<br>Shoots</div><p class="svc-desc">Exotics, hypercars, classics. Static or rolling — engineered to create images as sharp as the machines themselves.</p></div>
+    <div class="svc-card r d2"><div class="svc-num">03</div><div class="svc-ico"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="6" y="8" width="28" height="22" rx="2" fill="none"/><circle cx="20" cy="19" r="6" fill="none"/><path d="M6 33 L34 33"/><circle cx="9" cy="11" r="1.5" fill="currentColor" stroke="none"/></svg></div><div class="svc-name">Content<br>&amp; Editorial</div><p class="svc-desc">Social content, brand campaigns, editorial features — visual storytelling built for platforms that demand quality.</p></div>
   </div>
-  <div class="svc-foot"></div>
+  <div style="height:80px;"></div>
 </div>
 
-<!-- ABOUT -->
 <section id="about">
   <div class="about-wrap">
     <div class="about-vis r">
       <div class="about-art">
-        <div class="vi" style="height:100%;opacity:.08;">
-          <svg viewBox="0 0 140 90" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" style="width:65%;max-width:320px;">
-            <circle cx="22" cy="66" r="18" fill="none"/>
-            <circle cx="118" cy="66" r="18" fill="none"/>
-            <path d="M22 48 L42 26 L88 26 L104 48 L118 48"/>
-            <path d="M68 26 L60 12 L96 12 L104 26"/>
-            <path d="M42 48 L22 48"/>
-          </svg>
-        </div>
+        <div class="vi" style="height:100%;opacity:.08;"><svg viewBox="0 0 140 90" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" style="width:65%;max-width:320px;"><circle cx="22" cy="66" r="18" fill="none"/><circle cx="118" cy="66" r="18" fill="none"/><path d="M22 48 L42 26 L88 26 L104 48 L118 48"/><path d="M68 26 L60 12 L96 12 L104 26"/><path d="M42 48 L22 48"/></svg></div>
       </div>
-      <div class="about-tag">
-        <h3>MOTO___POV</h3>
-        <p>Motorsport Photography</p>
-      </div>
+      <div class="about-tag"><h3>MOTO___POV</h3><p>Motorsport Photography</p></div>
     </div>
-
     <div class="about-text r d1">
       <div class="triple"><span></span><span></span><span></span></div>
       <h2>Behind the<br>Camera</h2>
       <p>Moto___POV is a Brisbane-based motorsport photographer obsessed with <strong>two wheels and four</strong> — capturing machines the way they deserve to be seen.</p>
       <p>Every shoot is approached with the same energy as the machines themselves: <strong>precise, deliberate, and full throttle.</strong> Whether it's a street-legal superbike at golden hour or a supercar under city lights, the goal is always the same — an image you can feel.</p>
-      <div class="tags">
-        <span class="tag">Motorcycles</span>
-        <span class="tag">Supercars</span>
-        <span class="tag">Track Days</span>
-        <span class="tag">Brisbane</span>
-        <span class="tag">Editorial</span>
-        <span class="tag">Social Content</span>
-      </div>
+      <div class="tags"><span class="tag">Motorcycles</span><span class="tag">Supercars</span><span class="tag">Track Days</span><span class="tag">Brisbane</span><span class="tag">Editorial</span><span class="tag">Social Content</span></div>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
+<section class="booking-section" id="booking">
+  <div class="sec-label r">Book a Shoot</div>
+  <h2 class="sec-title r" style="margin-bottom:12px;">Let's Plan<br>Your Session</h2>
+  <p class="r" style="color:var(--g1);font-size:14px;line-height:1.7;max-width:480px;margin-bottom:48px;">Fill out the form below and I'll get back to you within 24 hours to confirm your shoot details.</p>
+  <form id="booking-form" style="max-width:640px;" onsubmit="submitBooking(event)">
+    <div class="booking-grid">
+      <div class="form-field"><label>Your Name *</label><input type="text" name="name" placeholder="First and last name" required></div>
+      <div class="form-field"><label>Email *</label><input type="email" name="email" placeholder="your@email.com" required></div>
+      <div class="form-field"><label>Phone</label><input type="tel" name="phone" placeholder="04xx xxx xxx"></div>
+      <div class="form-field">
+        <label>Shoot Type *</label>
+        <select name="type" required>
+          <option value="" disabled selected>Select...</option>
+          <option>Motorcycle — Street</option><option>Motorcycle — Track</option>
+          <option>Supercar — Street</option><option>Supercar — Track</option>
+          <option>Group / Meet Event</option><option>Commercial / Brand</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-field"><label>Preferred Date</label><input type="date" name="date"></div>
+      <div class="form-field"><label>Vehicle Make &amp; Model</label><input type="text" name="vehicle" placeholder="e.g. Yamaha R1M, Ferrari 488"></div>
+      <div class="form-field full"><label>Tell me about the shoot</label><textarea name="message" placeholder="Location ideas, vibe, any other details..."></textarea></div>
+    </div>
+    <div id="booking-msg"></div>
+    <button type="submit" class="btn-pill solid" style="margin-top:24px;border:none;cursor:pointer;" id="booking-submit">Request Booking →</button>
+  </form>
+</section>
+
 <section class="contact-sec" id="contact">
   <div class="sec-label r" style="justify-content:center;">Get In Touch</div>
-  <h2 class="contact-title r">
-    Let's<br>
-    <span class="out">Shoot.</span>
-  </h2>
+  <h2 class="contact-title r">Let's<br><span class="out">Shoot.</span></h2>
   <p class="contact-sub r">Got a machine worth shooting? Let's make something worth keeping.</p>
   <div class="contact-btns r">
     <a href="mailto:hello@motopov.com" class="btn-pill solid">Send an Email</a>
-    <a href="https://www.instagram.com/moto___pov/" target="_blank" class="btn-pill ghost">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-      @moto___pov
-    </a>
+    <a href="https://www.instagram.com/moto___pov/" target="_blank" class="btn-pill ghost"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@moto___pov</a>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="ft-logo">MOTO<em>___</em>POV</div>
-  <div class="ft-copy">© 2025 moto___pov. All rights reserved.</div>
-  <a href="https://www.instagram.com/moto___pov/" target="_blank" class="ft-ig">@moto___pov on Instagram</a>
-</footer>
+<footer><div class="ft-logo">MOTO<em>___</em>POV</div><div class="ft-copy">© 2026 moto___pov. All rights reserved.</div><a href="https://www.instagram.com/moto___pov/" target="_blank" class="ft-ig">@moto___pov on Instagram</a></footer>
 
-<script>
-// Scroll reveal
-const ro = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');});
-},{threshold:.08,rootMargin:'0px 0px -32px 0px'});
-document.querySelectorAll('.r').forEach(el=>ro.observe(el));
+</div>
 
-// Nav solidify on scroll
-const nav=document.getElementById('nav');
-window.addEventListener('scroll',()=>{
-  nav.classList.toggle('solid',window.scrollY>64);
-},{passive:true});
+<div id="deliveries-view" style="display:none;padding-top:90px;min-height:100vh;background:#070707;">
+  <div id="delivery-react-root"></div>
+</div>
+
+<!-- ══════════════════════════════════ FIREBASE INIT ══════════════════════════ -->
+<!-- Free Spark plan only: Auth + Firestore. NO Storage, NO Cloud Functions. -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDuA5Q-vCEQd4PW6eziZ-VgKcCGX3ir8NM",
+  authDomain: "motopov-6f53d.firebaseapp.com",
+  projectId: "motopov-6f53d",
+  storageBucket: "motopov-6f53d.firebasestorage.app",
+  messagingSenderId: "965221633486",
+  appId: "1:965221633486:web:e07882e74d2b19c39fef9f",
+  measurementId: "G-8TXRX7LYGN"
+};
+
+const app = initializeApp(firebaseConfig);
+window.__fb = {
+  app,
+  db: getFirestore(app),
+  auth: getAuth(app),
+};
+
+// Analytics is optional + non-critical — load softly, never block the app if blocked/fails
+try {
+  import("https://www.gstatic.com/firebasejs/12.15.0/firebase-analytics.js")
+    .then(({ getAnalytics }) => { try { getAnalytics(app); } catch(e){} })
+    .catch(()=>{});
+} catch(e){}
+
+console.log('[MOTO___POV] Firebase ready (Spark/free plan — Auth + Firestore only)');
 </script>
 
+<!-- ═══════════════════════════════════ REACT DELIVERY APP ════════════════════ -->
+<script type="module">
+import { createElement as h, useState, useEffect, useRef, Fragment } from 'https://esm.sh/react@18';
+import { createRoot } from 'https://esm.sh/react-dom@18/client';
+import {
+  getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc, addDoc,
+  query, orderBy
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+import {
+  signInWithEmailAndPassword, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+
+// ── Constants ─────────────────────────────────────────────────────────────────
+const FD = '"Barlow Condensed","Arial Black",sans-serif';
+const R  = '#FF3200';
+const BG = { a:'#070707', b:'#0f0f0f', c:'#161616', d:'#1e1e1e' };
+const TX = { w:'#fff', g1:'#9a9a9a', g2:'#4a4a4a' };
+const CATS = ['Motorcycle','Supercar','Track Day','Editorial','Event'];
+const MAX_DOC_BYTES = 900000; // stay safely under Firestore's 1MiB document limit
+const PENDING_KEY = 'motopov_pending_purchase';
+
+const waitFb = (cb) => {
+  if (window.__fb) return cb(window.__fb);
+  const t = setInterval(() => { if (window.__fb) { clearInterval(t); cb(window.__fb); } }, 50);
+};
+
+// ── Style helpers ─────────────────────────────────────────────────────────────
+const inp  = (x={}) => ({ width:'100%', background:BG.c, border:`1px solid ${BG.d}`, borderRadius:6, padding:'11px 14px', color:TX.w, fontSize:14, fontFamily:"'Inter',sans-serif", fontWeight:300, outline:'none', ...x });
+const pill = (bg,col,x={}) => ({ background:bg, color:col, border:'none', borderRadius:100, padding:'10px 22px', fontSize:12, fontWeight:600, letterSpacing:'.08em', textTransform:'uppercase', cursor:'pointer', transition:'all .2s', ...x });
+const ghostPill = (x={}) => ({ background:'none', border:`1px solid ${BG.d}`, color:TX.g1, borderRadius:100, padding:'9px 18px', fontSize:12, fontWeight:400, letterSpacing:'.08em', textTransform:'uppercase', cursor:'pointer', transition:'all .2s', ...x });
+
+// ── Image compression — targets a byte budget so the result fits in one
+//    Firestore document (base64 stored directly, no Storage needed) ──────────
+const compressToTarget = (file, maxBytes = MAX_DOC_BYTES) => new Promise((resolve, reject) => {
+  const reader = new FileReader();
+  reader.onerror = () => reject(new Error('Could not read file'));
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onerror = () => reject(new Error('Could not decode image — try a different file'));
+    img.onload = () => {
+      const draw = (maxDim, quality) => {
+        const cv = document.createElement('canvas');
+        let [w,h] = [img.width, img.height];
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else { w = Math.round(w * maxDim / h); h = maxDim; }
+        }
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        return cv.toDataURL('image/jpeg', quality);
+      };
+      // Progressively shrink dimension + quality until the base64 result fits the budget
+      const steps = [
+        [2200,.86],[2000,.82],[1800,.78],[1600,.74],[1400,.70],
+        [1200,.65],[1000,.60],[900,.55],[800,.50],[700,.45]
+      ];
+      let result = draw(steps[0][0], steps[0][1]);
+      for (const [dim,q] of steps) {
+        result = draw(dim,q);
+        const approxBytes = result.length * 0.75;
+        if (approxBytes <= maxBytes) break;
+      }
+      resolve(result);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+const b64Bytes = (dataUrl) => Math.round((dataUrl?.length || 0) * 0.75);
+
+// ── Canvas Watermark Component ────────────────────────────────────────────────
+// All gallery images render through <canvas> so the watermark is "baked in" —
+// right-click-save grabs the watermarked pixels, not a clean file underneath.
+// Source is always a same-origin data: URI (Firestore base64) so there is
+// zero CORS / canvas-tainting risk — a real bug from the old Storage version.
+const WmImg = ({ src, alt, style, className }) => {
+  const cvRef = useRef(null);
+  const [err, setErr] = useState(false);
+  useEffect(() => {
+    if (!cvRef.current || !src) return;
+    setErr(false);
+    const img = new Image();
+    img.onload = () => {
+      const cv = cvRef.current;
+      if (!cv) return;
+      cv.width = img.width; cv.height = img.height;
+      const ctx = cv.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      const s = Math.min(img.width, img.height), fs = s * .075 | 0;
+      ctx.save();
+      ctx.font = `900 ${fs}px ${FD}`;
+      ctx.fillStyle = 'rgba(255,255,255,.3)';
+      ctx.strokeStyle = 'rgba(0,0,0,.45)';
+      ctx.lineWidth = fs * .06;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.translate(img.width/2, img.height/2);
+      ctx.rotate(-28 * Math.PI / 180);
+      for (let y = -img.height*1.5; y < img.height*1.5; y += fs*4.5)
+        for (let x = -img.width*1.5; x < img.width*1.5; x += fs*8.5)
+          { ctx.strokeText('MOTO___POV',x,y); ctx.fillText('MOTO___POV',x,y); }
+      ctx.restore();
+    };
+    img.onerror = () => setErr(true);
+    img.src = src;
+  }, [src]);
+
+  if (err) return h('div',{className,style:{...style,background:BG.c,display:'flex',alignItems:'center',justifyContent:'center',color:TX.g2,fontSize:11,letterSpacing:'.08em',textTransform:'uppercase'}},'Image unavailable');
+  return h('canvas', { ref: cvRef, className, style: { display:'block', ...style }, 'aria-label': alt });
+};
+
+// ── Main App ──────────────────────────────────────────────────────────────────
+function App() {
+  // Views: events | gallery | photo | download | login | admin | bookings | settings
+  const [view, setView] = useState('events');
+  const [events,   setEvents]   = useState([]);
+  const [photos,   setPhotos]   = useState([]);
+  const [bookings, setBookings] = useState([]);
+  const [curEvt,   setCurEvt]   = useState(null);
+  const [cur,      setCur]      = useState(null);
+
+  const [admUser,   setAdmUser]   = useState(null);
+  const [authReady, setAuthReady] = useState(false);
+
+  const [loading,   setLoading]   = useState(true);
+  const [uploading, setUploading] = useState(false);
+  const [upProgress,setUpProgress]= useState({ current:0, total:0 });
+  const [toast,     setToast]     = useState(null);
+  const [drag,      setDrag]      = useState(false);
+  const [showPay,   setShowPay]   = useState(false);
+  const [eventSearch, setEventSearch] = useState('');
+
+  const [dlLoading, setDlLoading] = useState(false);
+  const [dlPhoto,   setDlPhoto]   = useState(null);
+  const [dlError,   setDlError]   = useState(null);
+  const [dlVerified,setDlVerified]= useState(false);
+
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPw,    setLoginPw]    = useState('');
+  const [loginErr,   setLoginErr]   = useState('');
+
+  const [cfg,  setCfg]  = useState({ stripeLink:'', stripeKey:'', payEmail:'' });
+  const [cfgD, setCfgD] = useState({ stripeLink:'', stripeKey:'', payEmail:'' });
+
+  const [form,    setForm]    = useState({ title:'', category:'Motorcycle', price:'25', eventId:'' });
+  const [evtForm, setEvtForm] = useState({ name:'', date:'' });
+  const [filter,  setFilter]  = useState('All');
+  const fileRef = useRef();
+  const [fb, setFb] = useState(null);
+
+  useEffect(() => {
+    waitFb((firebase) => {
+      setFb(firebase);
+      onAuthStateChanged(firebase.auth, user => { setAdmUser(user); setAuthReady(true); });
+    });
+  }, []);
+
+  useEffect(() => { if (fb && authReady) boot(); }, [fb, authReady]);
+
+  // Detect Stripe return on page load: ?session_id=cs_xxx in the URL
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get('session_id');
+    if (sessionId) {
+      window.history.replaceState({}, '', window.location.pathname + '#find-my-photos');
+      window.__stripeReturn = sessionId;
+      if (window.switchTab) window.switchTab('deliveries');
+      setView('download');
+    }
+  }, []);
+
+  useEffect(() => {
+    if (fb && view === 'download' && window.__stripeReturn) {
+      const sid = window.__stripeReturn;
+      window.__stripeReturn = null;
+      resolvePurchase(sid);
+    }
+  }, [fb, view]);
+
+  const msg = (m, err) => { setToast({ m, err }); setTimeout(() => setToast(null), 4000); };
+
+  const boot = async () => {
+    setLoading(true);
+    try {
+      const db = fb.db;
+      const cfgSnap = await getDoc(doc(db,'gallery_config','settings')).catch(()=>null);
+      if (cfgSnap?.exists()) { const c = cfgSnap.data(); setCfg(c); setCfgD(c); }
+
+      const evSnap = await getDocs(query(collection(db,'gallery_events'), orderBy('date','desc')));
+      setEvents(evSnap.docs.map(d => ({ id:d.id, ...d.data() })));
+
+      const phSnap = await getDocs(query(collection(db,'gallery_photos'), orderBy('date','desc')));
+      setPhotos(phSnap.docs.map(d => ({ id:d.id, ...d.data() })));
+
+      if (admUser) loadBookings();
+    } catch(e) { console.error('Boot error:', e); msg('Could not load gallery data. Check your connection.', true); }
+    setLoading(false);
+  };
+
+  const loadBookings = async () => {
+    try {
+      const bSnap = await getDocs(query(collection(fb.db,'bookings'), orderBy('createdAt','desc')));
+      setBookings(bSnap.docs.map(d => ({ id:d.id, ...d.data() })));
+    } catch(e) { console.error(e); }
+  };
+
+  // ── Auth ──
+  const handleLogin = async () => {
+    setLoginErr('');
+    if (!loginEmail || !loginPw) { setLoginErr('Enter email and password'); return; }
+    try {
+      await signInWithEmailAndPassword(fb.auth, loginEmail, loginPw);
+      setView('admin'); setLoginEmail(''); setLoginPw('');
+      loadBookings();
+    } catch(e) {
+      const map = {
+        'auth/invalid-credential': 'Wrong email or password.',
+        'auth/user-not-found': 'No account with that email.',
+        'auth/wrong-password': 'Wrong password.',
+        'auth/too-many-requests': 'Too many attempts — wait a minute and try again.',
+        'auth/invalid-email': 'Email address is invalid.',
+        'auth/user-disabled': 'This account has been disabled.',
+        'auth/operation-not-allowed': 'Email/Password authentication is not enabled in Firebase.',
+        'auth/network-request-failed': 'Network error — check your connection.',
+        'auth/invalid-password': 'Password must be at least 6 characters.',
+        'auth/email-already-in-use': 'Email is already in use.'
+      };
+      const msg = map[e.code] || `Login failed: ${e.code || 'Unknown error'}. Check Firebase Auth setup.`;
+      setLoginErr(msg);
+      console.error('[Login Error]', e.code, e.message);
+    }
+  };
+  const handleLogout = () => { signOut(fb.auth); setView('events'); };
+
+  // ── Upload (Firestore-only, no Storage) ──
+  const uploadFiles = async (fileList) => {
+    if (!form.eventId) return msg('Select an event first!', true);
+    const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+    if (!files.length) return msg('Images only (JPEG, PNG, HEIC, WebP)', true);
+
+    setUploading(true);
+    setUpProgress({ current:0, total:files.length });
+    let okCount = 0;
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      setUpProgress({ current:i+1, total:files.length });
+      try {
+        const src = await compressToTarget(file);
+        const bytes = b64Bytes(src);
+        if (bytes > MAX_DOC_BYTES + 50000) {
+          msg(`"${file.name}" still too large after compression (${Math.round(bytes/1024)}KB) — skipped`, true);
+          continue;
+        }
+        const id = Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+        const meta = {
+          id,
+          title: files.length > 1 ? (file.name.replace(/\.[^.]+$/, '')) : (form.title || file.name.replace(/\.[^.]+$/, '')),
+          category: form.category,
+          price: +form.price || 25,
+          eventId: form.eventId,
+          date: new Date().toISOString(),
+          src,
+        };
+        await setDoc(doc(fb.db, 'gallery_photos', id), meta);
+        setPhotos(prev => [meta, ...prev]);
+        okCount++;
+      } catch(e) {
+        msg(`Upload failed for "${file.name}": ${e.message}`, true);
+      }
+    }
+    setUploading(false); setUpProgress({ current:0, total:0 });
+    if (okCount) { msg(`${okCount} photo${okCount!==1?'s':''} uploaded!`); setForm(f => ({ ...f, title:'' })); }
+  };
+
+  // ── Events ──
+  const createEvent = async () => {
+    if (!evtForm.name || !evtForm.date) return msg('Fill event name and date', true);
+    const id = 'ev-' + Date.now().toString(36);
+    const ev = { id, name: evtForm.name, date: evtForm.date };
+    await setDoc(doc(fb.db, 'gallery_events', id), ev);
+    setEvents(prev => [ev, ...prev].sort((a,b)=>new Date(b.date)-new Date(a.date)));
+    if (!form.eventId) setForm(f => ({ ...f, eventId:id }));
+    setEvtForm({ name:'', date:'' });
+    msg('Event created!');
+  };
+
+  const delEvent = async (id) => {
+    const count = photos.filter(p=>p.eventId===id).length;
+    if (!confirm(`Delete this event and all ${count} photo${count!==1?'s':''} inside it? This can't be undone.`)) return;
+    const evPhotos = photos.filter(p => p.eventId === id);
+    for (const p of evPhotos) await deleteDoc(doc(fb.db, 'gallery_photos', p.id)).catch(()=>{});
+    await deleteDoc(doc(fb.db, 'gallery_events', id));
+    setPhotos(prev => prev.filter(p => p.eventId !== id));
+    setEvents(prev => prev.filter(e => e.id !== id));
+    msg('Event deleted');
+  };
+
+  const delPhoto = async (p) => {
+    if (!confirm(`Delete "${p.title}"? This can't be undone.`)) return;
+    await deleteDoc(doc(fb.db, 'gallery_photos', p.id));
+    setPhotos(prev => prev.filter(x => x.id !== p.id));
+    if (cur?.id === p.id) { setCur(null); setView('gallery'); }
+    msg('Photo deleted');
+  };
+
+  // ── Watermarked free download (works on any data: URI, no CORS issues) ──
+  const wmDownload = (photo) => {
+    const img = new Image();
+    img.onload = () => {
+      const cv = document.createElement('canvas');
+      cv.width=img.width; cv.height=img.height;
+      const ctx=cv.getContext('2d'); ctx.drawImage(img,0,0);
+      const s=Math.min(img.width,img.height), fs=s*.068|0;
+      ctx.save(); ctx.font=`900 ${fs}px ${FD}`;
+      ctx.fillStyle='rgba(255,255,255,.4)'; ctx.strokeStyle='rgba(0,0,0,.28)';
+      ctx.lineWidth=fs*.065; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.translate(img.width/2,img.height/2); ctx.rotate(-28*Math.PI/180);
+      for(let y=-img.height*1.5;y<img.height*1.5;y+=fs*4.5)
+        for(let x=-img.width*1.5;x<img.width*1.5;x+=fs*9.2)
+          {ctx.strokeText('MOTO___POV',x,y);ctx.fillText('MOTO___POV',x,y);}
+      ctx.restore();
+      const bf=s*.13|0;
+      ctx.font=`900 ${bf}px ${FD}`; ctx.fillStyle='rgba(255,255,255,.58)';
+      ctx.strokeStyle='rgba(0,0,0,.32)'; ctx.lineWidth=bf*.05;
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.strokeText('MOTO___POV',img.width/2,img.height/2);
+      ctx.fillText('MOTO___POV',img.width/2,img.height/2);
+      cv.toBlob(b=>{
+        const u=URL.createObjectURL(b),a=document.createElement('a');
+        a.download=`${photo.title}_preview_moto___pov.jpg`;a.href=u;a.click();
+        setTimeout(()=>URL.revokeObjectURL(u),1000);
+      },'image/jpeg',.92);
+    };
+    img.onerror = () => msg('Could not load image for download', true);
+    img.src = photo.src;
+    msg('Downloading watermarked preview...');
+  };
+
+  // Admin / post-purchase clean download — direct data: URI, no signed URL needed
+  const cleanDownload = (photo) => {
+    const a = document.createElement('a');
+    a.download = `${photo.title}_moto___pov_clean.jpg`;
+    a.href = photo.src; a.click();
+    msg('Downloading clean image...');
+  };
+
+  // ── Stripe purchase flow (free-tier compatible — no Cloud Functions) ──────
+  // 1. Save a "pending purchase" record in localStorage (same-browser handoff)
+  // 2. Redirect to the admin's Stripe Payment Link
+  // 3. Stripe redirects back with ?session_id=cs_xxx
+  // 4. If a restricted Stripe key is configured, verify the session via the
+  //    Stripe API directly (CORS-enabled) before unlocking the download.
+  //    Otherwise, fall back to trusting the same-browser pending record.
+  const initiateCheckout = (photo) => {
+    if (!cfg.stripeLink) { msg('Payment not configured yet — DM @moto___pov to buy this photo.', true); return; }
+    localStorage.setItem(PENDING_KEY, JSON.stringify({ photoId: photo.id, title: photo.title, price: photo.price, ts: Date.now() }));
+    const url = new URL(cfg.stripeLink);
+    url.searchParams.set('client_reference_id', photo.id);
+    window.location.href = url.toString();
+  };
+
+  const resolvePurchase = async (sessionId) => {
+    setDlLoading(true); setDlError(null); setDlPhoto(null); setDlVerified(false);
+
+    let pending = null;
+    try { pending = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null'); } catch(e){}
+
+    if (!pending) {
+      setDlError("We couldn't match this payment to a photo in this browser session. If you completed payment, DM @moto___pov on Instagram with your confirmation and I'll send the file directly.");
+      setDlLoading(false);
+      return;
+    }
+
+    let verified = false;
+    let amountPaid = pending.price;
+
+    // Optional stronger verification using a READ-ONLY restricted Stripe key.
+    // Stripe's REST API is CORS-enabled, so this call can run client-side.
+    // The key should ONLY have "Checkout Sessions: Read" permission — see SETUP.md.
+    if (cfg.stripeKey) {
+      try {
+        const res = await fetch(`https://api.stripe.com/v1/checkout/sessions/${sessionId}`, {
+          headers: { Authorization: 'Basic ' + btoa(cfg.stripeKey + ':') }
+        });
+        if (res.ok) {
+          const session = await res.json();
+          if (session.payment_status === 'paid') {
+            verified = true;
+            amountPaid = session.amount_total ? session.amount_total/100 : pending.price;
+          } else {
+            setDlError('Payment was not completed. If you believe this is an error, DM @moto___pov on Instagram.');
+            setDlLoading(false);
+            return;
+          }
+        } else {
+          console.warn('Stripe verification request failed, falling back to trust mode');
+          verified = false;
+        }
+      } catch(e) {
+        console.warn('Stripe verification error, falling back to trust mode:', e);
+      }
+    }
+
+    // Fetch the photo fresh from Firestore
+    try {
+      const photoSnap = await getDoc(doc(fb.db, 'gallery_photos', pending.photoId));
+      if (!photoSnap.exists()) {
+        setDlError('This photo is no longer available. DM @moto___pov on Instagram with your payment confirmation.');
+        setDlLoading(false);
+        return;
+      }
+      const photo = { id: photoSnap.id, ...photoSnap.data() };
+      setDlPhoto(photo);
+      setDlVerified(verified);
+
+      // Bookkeeping log (best-effort, never blocks the download)
+      addDoc(collection(fb.db,'purchases'), {
+        sessionId, photoId: photo.id, photoTitle: photo.title,
+        amountAUD: amountPaid, verifiedViaStripeAPI: verified,
+        purchasedAt: new Date().toISOString(),
+      }).catch(()=>{});
+
+    } catch(e) {
+      setDlError('Something went wrong loading your photo. DM @moto___pov with your payment confirmation.');
+    }
+
+    localStorage.removeItem(PENDING_KEY);
+    setDlLoading(false);
+  };
+
+  // ── Bookings ──
+  const createEventFromBooking = async (booking) => {
+    const date = booking.date || new Date().toISOString().slice(0,10);
+    const id   = 'ev-' + Date.now().toString(36);
+    const ev   = { id, name: `${booking.name} — ${booking.type}`, date };
+    await setDoc(doc(fb.db, 'gallery_events', id), ev);
+    setEvents(prev => [ev, ...prev]);
+    setForm(f => ({ ...f, eventId:id }));
+    msg(`Event created for ${booking.name}! Set as upload target.`);
+  };
+
+  const dismissBooking = async (id) => {
+    await deleteDoc(doc(fb.db, 'bookings', id)).catch(()=>{});
+    setBookings(prev => prev.filter(b => b.id !== id));
+  };
+
+  const saveCfg = async () => {
+    await setDoc(doc(fb.db,'gallery_config','settings'), cfgD);
+    setCfg(cfgD); setView('admin'); msg('Settings saved!');
+  };
+
+  // ── Derived state ──
+  const evtPhotos = photos.filter(p => p.eventId === curEvt?.id);
+  const filtered  = filter === 'All' ? evtPhotos : evtPhotos.filter(p => p.category === filter);
+  const filteredEvts = events.filter(ev => {
+    const q = eventSearch.trim().toLowerCase();
+    if (!q) return true;
+    const d = new Date(ev.date).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'}).toLowerCase();
+    return ev.name.toLowerCase().includes(q) || d.includes(q);
+  });
+  const getEventCover = (evId) => photos.find(p=>p.eventId===evId)?.src || null;
+
+  if (loading || !authReady) return h('div',{style:{background:BG.a,minHeight:'80vh',display:'flex',alignItems:'center',justifyContent:'center'}},
+    h('div',{style:{textAlign:'center'}},
+      h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:32,letterSpacing:'.15em',marginBottom:12}},'MOTO',h('span',{style:{color:R}},'___'),'POV'),
+      h('div',{style:{width:28,height:28,border:`2px solid ${R}`,borderTopColor:'transparent',borderRadius:'50%',animation:'spin 0.8s linear infinite',margin:'0 auto'}})
+    )
+  );
+
+  const DeliveryNav = h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'12px 28px',borderBottom:'1px solid #141414',marginBottom:24,flexWrap:'wrap',gap:12}},
+    h('div',{style:{display:'flex',alignItems:'center',gap:12,fontFamily:FD,fontWeight:900,fontSize:18,letterSpacing:'.1em'}},
+      h('span',{style:{cursor:'pointer',color:view!=='events'?TX.g2:TX.w},onClick:()=>setView('events')},'STORE PORTAL'),
+      (view==='gallery'||view==='photo')&&curEvt&&h(Fragment,null,
+        h('span',{style:{color:TX.g2,fontSize:14}},' / '),
+        h('span',{style:{cursor:view==='photo'?'pointer':'default',color:view==='gallery'?TX.w:TX.g2},onClick:()=>setView('gallery')},curEvt.name.toUpperCase())
+      )
+    ),
+    h('div',{style:{display:'flex',gap:6,alignItems:'center',flexWrap:'wrap'}},
+      view==='gallery'&&evtPhotos.length>0&&h(Fragment,null,
+        ['All',...CATS].map(c=>h('button',{key:c,className:'fb',onClick:()=>setFilter(c),
+          style:{background:'none',border:'none',color:filter===c?TX.w:TX.g2,fontSize:11,fontWeight:filter===c?500:400,letterSpacing:'.09em',textTransform:'uppercase',cursor:'pointer',padding:'6px 9px',borderRadius:4}},c)),
+        h('div',{style:{width:1,height:14,background:BG.d,margin:'0 4px'}})
+      ),
+      admUser?h(Fragment,null,
+        h('button',{onClick:()=>setView(v=>['admin','bookings','settings'].includes(v)?'events':'admin'),
+          style:{background:['admin','bookings','settings'].includes(view)?R:'none',color:TX.w,border:['admin','bookings','settings'].includes(view)?'none':`1px solid ${BG.d}`,borderRadius:100,padding:'7px 16px',fontSize:11,fontWeight:500,letterSpacing:'.09em',textTransform:'uppercase',cursor:'pointer'}},
+          ['admin','bookings','settings'].includes(view)?'← Exit Admin':'Admin Panel'),
+        view==='admin'&&h('button',{onClick:()=>{setView('bookings');loadBookings();},style:{background:BG.c,border:`1px solid ${BG.d}`,color:TX.g1,borderRadius:100,padding:'7px 14px',fontSize:11,cursor:'pointer',letterSpacing:'.08em',textTransform:'uppercase',position:'relative'}},
+          'Bookings',bookings.length>0&&h('span',{style:{position:'absolute',top:-4,right:-4,background:R,color:'#fff',borderRadius:'50%',width:16,height:16,fontSize:9,display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700}},bookings.length)
+        ),
+        view==='admin'&&h('button',{onClick:()=>setView('settings'),style:{background:'none',border:`1px solid ${BG.d}`,color:TX.g1,borderRadius:100,padding:'7px 14px',fontSize:11,cursor:'pointer',letterSpacing:'.08em',textTransform:'uppercase'}},'⚙ Settings'),
+        h('button',{onClick:handleLogout,style:{background:'none',border:'none',color:TX.g2,fontSize:11,cursor:'pointer',padding:'0 6px',letterSpacing:'.06em'}},'✕ Logout')
+      ):h('button',{className:'fb',onClick:()=>setView('login'),style:{background:'none',border:`1px solid ${BG.d}`,color:TX.g1,borderRadius:100,padding:'7px 16px',fontSize:11,letterSpacing:'.09em',textTransform:'uppercase',cursor:'pointer',transition:'all .2s'}},'Admin Login')
+    )
+  );
+
+  const Toast = toast&&h('div',{style:{position:'fixed',bottom:28,left:'50%',transform:'translateX(-50%)',zIndex:999,background:toast.err?'#2a0500':'#111',border:`1px solid ${toast.err?R:'#2a2a2a'}`,color:toast.err?'#ff6644':TX.w,padding:'12px 24px',borderRadius:8,fontSize:13,fontWeight:500,letterSpacing:'.04em',maxWidth:'90vw',boxShadow:'0 8px 32px rgba(0,0,0,.7)',pointerEvents:'none',animation:'fadeIn .2s ease'}},toast.m);
+
+  const EventsView = h('div',{style:{padding:'10px 0',animation:'fadeIn .3s ease'}},
+    h('div',{style:{marginBottom:32}},
+      h('div',{style:{display:'flex',alignItems:'center',gap:8,marginBottom:10}},
+        [0,1,2].map(i=>h('span',{key:i,style:{display:'block',width:20,height:2,background:R}})),
+        h('span',{style:{fontSize:10,fontWeight:500,letterSpacing:'.25em',textTransform:'uppercase',color:R,marginLeft:4}},'Client Gallery')
+      ),
+      h('h1',{style:{fontFamily:FD,fontWeight:900,fontSize:'clamp(38px,6vw,72px)',textTransform:'uppercase',lineHeight:.91,letterSpacing:'-.01em',marginBottom:10}},'Find Your Event'),
+      h('p',{style:{color:TX.g1,fontSize:14,maxWidth:500,lineHeight:1.7,marginBottom:24}},'Search for your meet or track day by name or date. Browse watermarked previews — buy the clean file for just a few dollars.'),
+      h('div',{style:{display:'flex',gap:16,alignItems:'center',flexWrap:'wrap'}},
+        h('input',{type:'search',value:eventSearch,placeholder:'Search events by name or date…',onChange:e=>setEventSearch(e.target.value),
+          style:{...inp(),maxWidth:400,borderRadius:100,paddingLeft:20}}),
+        events.length>0&&h('span',{style:{color:TX.g2,fontSize:12,letterSpacing:'.1em',textTransform:'uppercase'}},`${filteredEvts.length} event${filteredEvts.length!==1?'s':''}`)
+      )
+    ),
+    events.length===0&&h('div',{style:{textAlign:'center',padding:'80px 24px',border:`1px dashed ${BG.d}`,borderRadius:12}},
+      h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:26,textTransform:'uppercase',marginBottom:8,color:TX.g2}},'No events yet'),
+      h('div',{style:{color:TX.g2,fontSize:13}},'Log in as admin to create events and upload photos.')
+    ),
+    filteredEvts.length===0&&events.length>0&&h('div',{style:{textAlign:'center',padding:60,color:TX.g2}},
+      h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:22,textTransform:'uppercase',marginBottom:8}},'No matching events')
+    ),
+    h('div',{style:{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(300px,1fr))',gap:20}},
+      filteredEvts.map(ev=>{
+        const cover=getEventCover(ev.id);
+        const count=photos.filter(p=>p.eventId===ev.id).length;
+        return h('div',{key:ev.id,className:'ec-card',onClick:()=>{setCurEvt(ev);setFilter('All');setView('gallery');}},
+          cover
+            ?h(WmImg,{src:cover,style:{width:'100%',height:220,objectFit:'cover'}})
+            :h('div',{style:{width:'100%',height:220,background:BG.b,display:'flex',alignItems:'center',justifyContent:'center',color:TX.g2,fontFamily:FD,fontWeight:900,fontSize:18,textTransform:'uppercase',letterSpacing:'.1em'}},'No photos yet'),
+          h('div',{style:{padding:'20px 22px'}},
+            h('div',{style:{fontSize:10,fontWeight:500,letterSpacing:'.2em',textTransform:'uppercase',color:R,marginBottom:6}},new Date(ev.date).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'})),
+            h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:26,textTransform:'uppercase',lineHeight:1.1,marginBottom:4}},ev.name),
+            h('div',{style:{color:TX.g1,fontSize:12,display:'flex',gap:16}},
+              h('span',null,`${count} photo${count!==1?'s':''}`),
+              count>0&&h('span',{style:{color:R,fontWeight:500}},'View gallery →')
+            )
+          )
+        );
+      })
+    )
+  );
+
+  const GalleryView = h('div',{style:{padding:'10px 0',animation:'fadeIn .3s ease'}},
+    curEvt&&h('div',{style:{marginBottom:32}},
+      h('h2',{style:{fontFamily:FD,fontWeight:900,fontSize:'clamp(32px,5vw,60px)',textTransform:'uppercase',lineHeight:.91,marginBottom:6}},curEvt.name),
+      h('p',{style:{color:TX.g1,fontSize:13}},new Date(curEvt.date).toLocaleDateString('en-AU',{weekday:'long',year:'numeric',month:'long',day:'numeric'}))
+    ),
+    evtPhotos.length===0&&h('div',{style:{textAlign:'center',padding:'80px 0',color:TX.g2,border:`1px dashed ${BG.d}`,borderRadius:12}},
+      h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:24,textTransform:'uppercase',marginBottom:8}},'No photos yet'),
+      h('div',{style:{fontSize:13}},'Photos will appear here once uploaded.')
+    ),
+    evtPhotos.length>0&&filtered.length===0&&h('div',{style:{textAlign:'center',padding:60,color:TX.g2}},
+      h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:22,textTransform:'uppercase',marginBottom:8}},`No ${filter} photos found`),
+      h('button',{onClick:()=>setFilter('All'),style:{...ghostPill(),marginTop:8}},'Show all')
+    ),
+    filtered.length>0&&h('div',{style:{columns:'auto 260px',columnGap:10}},
+      filtered.map(p=>h('div',{key:p.id,className:'gc',onClick:()=>{setCur(p);setShowPay(false);setView('photo');},
+        style:{breakInside:'avoid',marginBottom:10,position:'relative',overflow:'hidden',cursor:'pointer',borderRadius:6,background:BG.c,display:'block'}},
+        h(WmImg,{src:p.src,alt:p.title,style:{width:'100%',transition:'transform .6s cubic-bezier(.25,.46,.45,.94)'}}),
+        h('div',{className:'go',style:{position:'absolute',inset:0,background:'linear-gradient(to top,rgba(0,0,0,.9) 0%,transparent 55%)',opacity:0,transition:'opacity .35s',display:'flex',flexDirection:'column',justifyContent:'flex-end',padding:'16px 18px'}},
+          h('div',{style:{fontSize:9,fontWeight:500,letterSpacing:'.22em',textTransform:'uppercase',color:R,marginBottom:2}},p.category),
+          h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:18,textTransform:'uppercase',marginBottom:8}},p.title),
+          h('div',{style:{display:'flex',gap:7}},
+            h('span',{style:{background:'rgba(255,255,255,.15)',fontSize:10,padding:'3px 10px',borderRadius:100}},'Free preview'),
+            h('span',{style:{background:R,fontSize:10,padding:'3px 10px',borderRadius:100,fontWeight:600}},`$${p.price} clean`)
+          )
+        )
+      ))
+    )
+  );
+
+  const PhotoDetail = cur&&h('div',{style:{maxWidth:1060,margin:'0 auto',padding:'10px 0',animation:'fadeIn .3s ease'}},
+    h('button',{onClick:()=>{setView('gallery');setCur(null);setShowPay(false);},style:{background:'none',border:'none',color:TX.g1,fontSize:12,cursor:'pointer',letterSpacing:'.1em',textTransform:'uppercase',marginBottom:28,padding:0,display:'flex',alignItems:'center',gap:6}},
+      '← Back to Gallery'
+    ),
+    h('div',{style:{background:BG.c,borderRadius:10,overflow:'hidden',marginBottom:28,display:'flex',justifyContent:'center',alignItems:'center',minHeight:'40vh'}},
+      h(WmImg,{src:cur.src,alt:cur.title,style:{width:'100%',maxHeight:'70vh',objectFit:'contain'}})
+    ),
+    h('div',{style:{display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:24,flexWrap:'wrap',marginBottom:24}},
+      h('div',null,
+        h('div',{style:{fontSize:10,fontWeight:500,letterSpacing:'.22em',textTransform:'uppercase',color:R,marginBottom:8}},cur.category),
+        h('h2',{style:{fontFamily:FD,fontWeight:900,fontSize:'clamp(28px,4vw,52px)',textTransform:'uppercase',lineHeight:.93,letterSpacing:'-.01em'}},cur.title)
+      ),
+      h('div',{style:{display:'flex',gap:10,flexWrap:'wrap',alignItems:'center',paddingTop:4}},
+        h('button',{className:'bth sc',onClick:()=>wmDownload(cur),
+          style:{background:'none',border:`1px solid ${BG.d}`,color:TX.g1,borderRadius:100,padding:'11px 22px',fontSize:12,fontWeight:500,letterSpacing:'.07em',textTransform:'uppercase',cursor:'pointer',transition:'all .2s',textAlign:'center',lineHeight:1.4}},
+          'Free Download',h('span',{style:{fontSize:9,letterSpacing:'.08em',color:TX.g2,fontWeight:400,display:'block',marginTop:2}},'with watermark')
+        ),
+        admUser
+          ?h('button',{className:'bth',onClick:()=>cleanDownload(cur),style:pill(R,TX.w)},'Admin — Clean Download')
+          :h('button',{className:'bth',onClick:()=>setShowPay(p=>!p),style:pill(TX.w,BG.a)},`Buy Clean — $${cur.price} AUD`)
+      )
+    ),
+    showPay&&!admUser&&h('div',{style:{background:BG.b,border:`1px solid ${BG.d}`,borderRadius:12,padding:'32px 36px',marginBottom:24,animation:'fadeIn .25s ease'}},
+      h('div',{style:{display:'flex',alignItems:'baseline',gap:10,marginBottom:16}},
+        h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:52,lineHeight:1}},`$${cur.price}`),
+        h('div',{style:{color:TX.g1,fontSize:13}},'AUD · full resolution · no watermark')
+      ),
+      cfg.stripeLink
+        ?h(Fragment,null,
+            h('div',{style:{background:BG.c,borderRadius:8,padding:'14px 18px',marginBottom:20,fontSize:13,color:TX.g1,lineHeight:1.7}},
+              h('strong',{style:{color:TX.w,display:'block',marginBottom:4}},'Instant download after payment'),
+              `You'll be redirected to a secure Stripe payment page. If asked to enter an amount, enter $${cur.price} AUD. After payment you'll be brought straight back here with your download.`
+            ),
+            h('button',{onClick:()=>initiateCheckout(cur),style:{background:R,color:TX.w,border:'none',borderRadius:8,padding:'14px 36px',fontWeight:600,fontSize:14,letterSpacing:'.07em',textTransform:'uppercase',cursor:'pointer',transition:'all .2s'}},
+              `Pay $${cur.price} AUD via Stripe →`
+            )
+          )
+        :h(Fragment,null,
+            h('div',{style:{background:BG.c,borderRadius:8,padding:'16px 20px',marginBottom:22,fontSize:13,color:TX.g1,lineHeight:1.75}},
+              h('strong',{style:{color:TX.w,display:'block',marginBottom:5}},'How to purchase:'),
+              'DM ',h('strong',{style:{color:TX.w}},'@moto___pov on Instagram'),cfg.payEmail?h(Fragment,null,' or email ',h('strong',{style:{color:TX.w}},cfg.payEmail)):'','. Clean file sent once payment is confirmed.'
+            ),
+            h('a',{href:'https://www.instagram.com/moto___pov/',target:'_blank',rel:'noopener',style:{border:`1px solid ${BG.d}`,color:TX.g1,textDecoration:'none',borderRadius:8,padding:'13px 24px',fontSize:13,letterSpacing:'.07em',textTransform:'uppercase',display:'inline-block'}},'@moto___pov on Instagram')
+          )
+    ),
+    h('div',{style:{background:BG.b,borderRadius:8,padding:'16px 20px',display:'flex',gap:18,alignItems:'flex-start'}},
+      h('div',{style:{flexShrink:0,width:36,height:36,borderRadius:'50%',background:BG.c,display:'flex',alignItems:'center',justifyContent:'center',color:R,fontFamily:FD,fontWeight:900,fontSize:10,letterSpacing:'.04em',textAlign:'center',lineHeight:1.1,marginTop:2}},'FREE'),
+      h('div',null,
+        h('div',{style:{fontWeight:500,fontSize:13,marginBottom:3}},'Right-click saves include the watermark'),
+        h('div',{style:{color:TX.g1,fontSize:12,lineHeight:1.65}},'Images are rendered with a watermark baked in. Purchase the clean version for prints, commercial use, or personal collections.')
+      )
+    )
+  );
+
+  const DownloadView = h('div',{style:{maxWidth:560,margin:'0 auto',padding:'60px 24px',textAlign:'center',animation:'fadeIn .3s ease'}},
+    h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:14,letterSpacing:'.2em',color:R,marginBottom:16}},'PAYMENT RETURN'),
+    dlLoading&&h('div',null,
+      h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:40,textTransform:'uppercase',marginBottom:16}},'Verifying...'),
+      h('div',{style:{width:40,height:40,border:`2px solid ${R}`,borderTopColor:'transparent',borderRadius:'50%',animation:'spin .8s linear infinite',margin:'0 auto 16px'}}),
+      h('div',{style:{color:TX.g1,fontSize:13}},'Confirming your payment…')
+    ),
+    !dlLoading&&dlPhoto&&h('div',null,
+      h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:'clamp(32px,5vw,56px)',textTransform:'uppercase',lineHeight:.93,marginBottom:8}},'Your photo is ready.'),
+      h('div',{style:{color:TX.g1,fontSize:14,marginBottom:8}},dlPhoto.title),
+      !dlVerified&&cfg.stripeKey&&h('div',{style:{display:'inline-block',background:'rgba(255,180,0,.1)',border:'1px solid rgba(255,180,0,.3)',color:'#ffb800',borderRadius:100,padding:'4px 14px',fontSize:11,marginBottom:20}},'Auto-verification unavailable — delivered via trusted browser session'),
+      h('div',{style:{background:BG.c,borderRadius:10,overflow:'hidden',margin:'24px 0'}},
+        h('img',{src:dlPhoto.src,style:{width:'100%',maxHeight:380,objectFit:'contain',display:'block'}})
+      ),
+      h('p',{style:{color:TX.g1,fontSize:14,lineHeight:1.7,marginBottom:28}},'Click below to download your full-resolution file — no watermark.'),
+      h('a',{href:dlPhoto.src,download:`${dlPhoto.title}_moto___pov_clean.jpg`,style:{display:'inline-block',background:R,color:'#fff',textDecoration:'none',borderRadius:100,padding:'16px 40px',fontWeight:700,fontSize:14,letterSpacing:'.08em',textTransform:'uppercase',marginBottom:20}},'Download Clean File →'),
+      h('p',{style:{color:TX.g2,fontSize:12}},h('a',{href:'https://www.instagram.com/moto___pov/',target:'_blank',style:{color:TX.g2}},'@moto___pov'),' on Instagram for more.')
+    ),
+    !dlLoading&&dlError&&h('div',null,
+      h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:30,textTransform:'uppercase',marginBottom:16,color:R}},'Couldn\'t verify automatically'),
+      h('div',{style:{background:'rgba(255,50,0,.08)',border:`1px solid rgba(255,50,0,.2)`,borderRadius:8,padding:'16px 20px',marginBottom:24,color:TX.g1,fontSize:13,lineHeight:1.7,textAlign:'left'}},dlError),
+      h('a',{href:'https://www.instagram.com/moto___pov/',target:'_blank',style:{...pill(TX.w,BG.a),textDecoration:'none',display:'inline-block'}},'Message @moto___pov →')
+    )
+  );
+
+  const Login = h('div',{style:{display:'flex',alignItems:'center',justifyContent:'center',minHeight:'60vh',padding:12}},
+    h('div',{style:{maxWidth:340,width:'100%',animation:'fadeIn .3s ease'}},
+      h('div',{style:{textAlign:'center',marginBottom:32}},
+        h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:44,textTransform:'uppercase',letterSpacing:'-.01em',marginBottom:6}},'Admin'),
+        h('div',{style:{color:TX.g1,fontSize:13}},'Firebase Auth credentials')
+      ),
+      h('input',{type:'email',value:loginEmail,placeholder:'admin@email.com',autoFocus:true,
+        onChange:e=>{setLoginEmail(e.target.value);setLoginErr('');},
+        style:{...inp(),marginBottom:10}}),
+      h('input',{type:'password',value:loginPw,placeholder:'Password',
+        onChange:e=>{setLoginPw(e.target.value);setLoginErr('');},
+        onKeyDown:e=>{if(e.key==='Enter')handleLogin();},
+        style:{...inp(),marginBottom:8}}),
+      loginErr&&h('div',{style:{color:R,fontSize:12,letterSpacing:'.06em',marginBottom:8}},loginErr),
+      h('button',{onClick:handleLogin,style:{width:'100%',background:TX.w,color:BG.a,border:'none',borderRadius:8,padding:'14px',fontWeight:600,fontSize:14,letterSpacing:'.07em',textTransform:'uppercase',cursor:'pointer',marginTop:4}},'Sign In'),
+      h('button',{onClick:()=>setView('events'),style:{width:'100%',background:'none',border:`1px solid ${BG.d}`,color:TX.g1,borderRadius:8,padding:'12px',fontSize:12,cursor:'pointer',marginTop:10,letterSpacing:'.07em',textTransform:'uppercase'}},'Back to Gallery'),
+      h('div',{style:{marginTop:24,padding:14,background:BG.b,borderRadius:8,border:`1px solid ${BG.d}`}},
+        h('div',{style:{fontSize:10,fontWeight:500,letterSpacing:'.1em',textTransform:'uppercase',color:R,marginBottom:5}},'Setup required'),
+        h('div',{style:{color:TX.g2,fontSize:12,lineHeight:1.65}},'Create your admin account in Firebase Console → Authentication → Add user. See SETUP.md for full instructions.')
+      )
+    )
+  );
+
+  const Admin = h('div',{style:{maxWidth:900,margin:'0 auto',padding:'20px 0',animation:'fadeIn .3s ease'}},
+    h('div',{style:{marginBottom:36}},
+      h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:'clamp(32px,5vw,52px)',textTransform:'uppercase',lineHeight:.92,marginBottom:6}},'Admin Panel'),
+      h('div',{style:{color:TX.g1,fontSize:13}},`${events.length} events · ${photos.length} photos · ${admUser?.email}`),
+      !cfg.stripeLink&&h('div',{style:{marginTop:14,padding:'10px 16px',background:'rgba(255,180,0,.08)',border:'1px solid rgba(255,180,0,.25)',borderRadius:8,fontSize:12,color:'#ffb800',display:'inline-block'}},'⚠ No Stripe link configured — buyers will be told to DM you instead. Set one in Settings.')
+    ),
+
+    h('div',{style:{background:BG.b,border:`1px solid ${BG.d}`,borderRadius:12,padding:24,marginBottom:20}},
+      h('div',{style:{fontSize:13,fontWeight:600,textTransform:'uppercase',letterSpacing:'.1em',marginBottom:16,display:'flex',alignItems:'center',gap:8}},
+        h('span',{style:{width:12,height:2,background:R,display:'block'}}), 'Create New Event'
+      ),
+      h('div',{style:{display:'flex',gap:12,flexWrap:'wrap',marginBottom:16}},
+        h('div',{style:{flex:2,minWidth:200}},h('input',{value:evtForm.name,onChange:e=>setEvtForm(f=>({...f,name:e.target.value})),placeholder:'Event Name (e.g. Lakeside Track Day)',style:inp()})),
+        h('div',{style:{flex:1,minWidth:140}},h('input',{type:'date',value:evtForm.date,onChange:e=>setEvtForm(f=>({...f,date:e.target.value})),style:inp()})),
+        h('button',{onClick:createEvent,style:pill(TX.w,BG.a,{padding:'0 24px',whiteSpace:'nowrap'})},'+ Create Event')
+      ),
+      events.length>0&&h('div',{style:{display:'flex',gap:8,flexWrap:'wrap'}},
+        events.map(ev=>h('div',{key:ev.id,style:{background:BG.c,border:`1px solid ${BG.d}`,borderRadius:100,padding:'5px 14px',fontSize:12,display:'flex',alignItems:'center',gap:8}},
+          h('span',null,ev.name,' — ',new Date(ev.date).toLocaleDateString('en-AU',{day:'numeric',month:'short'})),
+          h('button',{onClick:()=>delEvent(ev.id),style:{background:'none',border:'none',color:R,cursor:'pointer',fontSize:16,fontWeight:900,padding:0,lineHeight:1}},'×')
+        ))
+      )
+    ),
+
+    h('div',{style:{background:BG.b,border:`1px solid ${BG.d}`,borderRadius:12,padding:24,marginBottom:20}},
+      h('div',{style:{fontSize:13,fontWeight:600,textTransform:'uppercase',letterSpacing:'.1em',marginBottom:16,display:'flex',alignItems:'center',gap:8}},
+        h('span',{style:{width:12,height:2,background:R,display:'block'}}), 'Upload Photos'
+      ),
+      h('div',{style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))',gap:12,marginBottom:16}},
+        h('div',null,
+          h('div',{style:{fontSize:10,fontWeight:500,letterSpacing:'.12em',textTransform:'uppercase',color:TX.g1,marginBottom:7}},'Target Event *'),
+          h('select',{value:form.eventId,onChange:e=>setForm(p=>({...p,eventId:e.target.value})),style:inp({cursor:'pointer'})},
+            h('option',{value:'',disabled:true},'Select Event…'),
+            events.map(ev=>h('option',{key:ev.id,value:ev.id},ev.name))
+          )
+        ),
+        h('div',null,
+          h('div',{style:{fontSize:10,fontWeight:500,letterSpacing:'.12em',textTransform:'uppercase',color:TX.g1,marginBottom:7}},'Category'),
+          h('select',{value:form.category,onChange:e=>setForm(p=>({...p,category:e.target.value})),style:inp({cursor:'pointer'})},
+            CATS.map(c=>h('option',{key:c},c))
+          )
+        ),
+        h('div',null,
+          h('div',{style:{fontSize:10,fontWeight:500,letterSpacing:'.12em',textTransform:'uppercase',color:TX.g1,marginBottom:7}},'Price ($ AUD)'),
+          h('input',{type:'number',value:form.price,onChange:e=>setForm(p=>({...p,price:e.target.value})),min:1,style:inp()})
+        ),
+        h('div',{style:{gridColumn:'1/-1'}},
+          h('div',{style:{fontSize:10,fontWeight:500,letterSpacing:'.12em',textTransform:'uppercase',color:TX.g1,marginBottom:7}},'Title (single upload only)'),
+          h('input',{value:form.title,onChange:e=>setForm(p=>({...p,title:e.target.value})),placeholder:'Leave blank for batch uploads — filename is used instead',style:inp()})
+        )
+      ),
+      h('div',{
+        onDragOver:e=>{e.preventDefault();setDrag(true);},
+        onDragLeave:()=>setDrag(false),
+        onDrop:e=>{e.preventDefault();setDrag(false);uploadFiles(e.dataTransfer.files);},
+        onClick:()=>fileRef.current?.click(),
+        style:{border:`2px dashed ${drag?R:BG.d}`,borderRadius:8,padding:'44px 24px',textAlign:'center',cursor:'pointer',background:drag?'rgba(255,50,0,.04)':'transparent',transition:'all .2s'}},
+        h('input',{ref:fileRef,type:'file',accept:'image/*',multiple:true,style:{display:'none'},onChange:e=>{uploadFiles(e.target.files);e.target.value='';}}),
+        uploading
+          ?h('div',null,
+            h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:18,textTransform:'uppercase',marginBottom:12}},`Uploading ${upProgress.current}/${upProgress.total}…`),
+            h('div',{style:{width:'100%',maxWidth:300,height:4,background:BG.d,borderRadius:2,margin:'0 auto',overflow:'hidden'}},
+              h('div',{style:{height:'100%',width:`${upProgress.total?Math.round(upProgress.current/upProgress.total*100):0}%`,background:R,borderRadius:2,transition:'width .3s'}})
+            )
+          )
+          :h('div',null,
+            h('div',{style:{fontSize:36,marginBottom:8,color:TX.g2}},'↑'),
+            h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:22,textTransform:'uppercase',marginBottom:4}},'Drop photos here'),
+            h('div',{style:{color:TX.g1,fontSize:12}},'Click to browse · JPEG PNG HEIC WebP · Batch upload supported · Stored directly in Firestore (free tier)')
+          )
+      )
+    ),
+
+    photos.length>0&&h('div',null,
+      h('div',{style:{fontSize:10,fontWeight:500,letterSpacing:'.15em',textTransform:'uppercase',color:TX.g1,marginBottom:12}},`All Photos (${photos.length})`),
+      h('div',{style:{border:`1px solid ${BG.d}`,borderRadius:10,overflow:'hidden'}},
+        photos.map((p,i)=>{
+          const evName=events.find(e=>e.id===p.eventId)?.name||'—';
+          return h('div',{key:p.id,className:'ar',style:{display:'flex',alignItems:'center',gap:12,padding:'12px 18px',borderBottom:i<photos.length-1?`1px solid ${BG.d}`:'none'}},
+            p.src?h('img',{src:p.src,alt:p.title,style:{width:48,height:36,objectFit:'cover',borderRadius:4,flexShrink:0}}):h('div',{style:{width:48,height:36,background:BG.c,borderRadius:4,flexShrink:0}}),
+            h('div',{style:{flex:1,minWidth:0}},
+              h('div',{style:{fontWeight:500,fontSize:13,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}},p.title),
+              h('div',{style:{color:TX.g1,fontSize:11,marginTop:2}},evName,' · ',p.category,' · ',h('span',{style:{color:R}},`$${p.price}`),' · ',Math.round(b64Bytes(p.src)/1024),'KB')
+            ),
+            h('button',{onClick:()=>cleanDownload(p),style:{background:'none',border:`1px solid ${BG.d}`,color:TX.g1,borderRadius:6,padding:'4px 10px',fontSize:10,cursor:'pointer',whiteSpace:'nowrap'}},'↓ Clean'),
+            h('button',{onClick:()=>delPhoto(p),style:{background:'none',border:`1px solid rgba(255,50,0,.25)`,color:R,borderRadius:6,padding:'4px 10px',fontSize:10,cursor:'pointer'}},'Delete')
+          );
+        })
+      )
+    )
+  );
+
+  const BookingsView = h('div',{style:{maxWidth:820,margin:'0 auto',padding:'20px 0',animation:'fadeIn .3s ease'}},
+    h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:'clamp(28px,4vw,48px)',textTransform:'uppercase',lineHeight:.92,marginBottom:8}},'Booking Requests'),
+    h('div',{style:{color:TX.g1,fontSize:13,marginBottom:32}},`${bookings.length} pending request${bookings.length!==1?'s':''}`),
+    bookings.length===0&&h('div',{style:{textAlign:'center',padding:'80px 24px',border:`1px dashed ${BG.d}`,borderRadius:12,color:TX.g2}},
+      h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:24,textTransform:'uppercase',marginBottom:8}},'All clear'),
+      h('div',{style:{fontSize:13}},'Booking requests from the website form appear here.')
+    ),
+    h('div',{style:{display:'flex',flexDirection:'column',gap:16}},
+      bookings.map(b=>h('div',{key:b.id,style:{background:BG.b,border:`1px solid ${BG.d}`,borderRadius:12,padding:'24px 28px'}},
+        h('div',{style:{display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:16,flexWrap:'wrap'}},
+          h('div',{style:{flex:1}},
+            h('div',{style:{display:'flex',alignItems:'center',gap:12,marginBottom:10,flexWrap:'wrap'}},
+              h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:22,textTransform:'uppercase'}},b.name),
+              b.type&&h('span',{style:{background:BG.c,border:`1px solid ${BG.d}`,borderRadius:100,padding:'3px 12px',fontSize:11,letterSpacing:'.06em'}},b.type)
+            ),
+            h('div',{style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(160px,1fr))',gap:'6px 24px',fontSize:13,color:TX.g1}},
+              b.email&&h('div',null,'Email: ',h('a',{href:`mailto:${b.email}`,style:{color:TX.w,textDecoration:'none'}},b.email)),
+              b.phone&&h('div',null,'Phone: ',b.phone),
+              b.date&&h('div',null,'Date: ',b.date),
+              b.vehicle&&h('div',null,'Vehicle: ',b.vehicle)
+            ),
+            b.message&&h('div',{style:{marginTop:10,padding:'10px 14px',background:BG.c,borderRadius:6,fontSize:13,color:TX.g1,lineHeight:1.6}},b.message)
+          ),
+          h('div',{style:{display:'flex',gap:8,flexDirection:'column',flexShrink:0}},
+            h('button',{onClick:()=>createEventFromBooking(b),style:pill(R,TX.w,{fontSize:12,padding:'8px 16px'})},'+ Create Event'),
+            h('a',{href:`mailto:${b.email}?subject=MOTO___POV Booking`,style:{...pill(TX.w,BG.a,{fontSize:12,padding:'8px 16px'}),textDecoration:'none',textAlign:'center'}},'Reply'),
+            h('button',{onClick:()=>dismissBooking(b.id),style:{background:'none',border:`1px solid ${BG.d}`,color:TX.g2,borderRadius:100,padding:'8px 16px',fontSize:12,cursor:'pointer',letterSpacing:'.07em',textTransform:'uppercase'}},'Dismiss')
+          )
+        )
+      ))
+    )
+  );
+
+  const Settings = h('div',{style:{maxWidth:520,margin:'0 auto',padding:'20px 0',animation:'fadeIn .3s ease'}},
+    h('div',{style:{fontFamily:FD,fontWeight:900,fontSize:'clamp(28px,4vw,44px)',textTransform:'uppercase',lineHeight:.92,marginBottom:32}},'Settings'),
+
+    h('div',{style:{background:BG.b,borderRadius:12,border:`1px solid ${BG.d}`,padding:'24px 28px',marginBottom:20}},
+      h('div',{style:{fontSize:11,fontWeight:500,letterSpacing:'.12em',textTransform:'uppercase',color:R,marginBottom:12}},'Admin Account'),
+      h('div',{style:{fontSize:14,color:TX.g1}},'Logged in as: ',h('strong',{style:{color:TX.w}},admUser?.email)),
+      h('div',{style:{fontSize:12,color:TX.g2,marginTop:6,lineHeight:1.65}},'Change password in Firebase Console → Authentication. To add a second admin, add another user there.')
+    ),
+
+    h('div',{style:{background:BG.b,borderRadius:12,border:`1px solid ${BG.d}`,padding:'24px 28px',marginBottom:20}},
+      h('div',{style:{fontSize:11,fontWeight:500,letterSpacing:'.12em',textTransform:'uppercase',color:R,marginBottom:14}},'Stripe Payment Link'),
+      h('div',{style:{fontSize:12,color:TX.g2,marginBottom:14,lineHeight:1.7}},'Create a Stripe Payment Link (Dashboard → Payment Links → New). Recommended: enable "customer chooses what to pay". Set the after-payment redirect URL to:'),
+      h('div',{style:{background:BG.c,borderRadius:6,padding:'10px 14px',fontSize:11,color:TX.w,marginBottom:16,wordBreak:'break-all',fontFamily:'monospace'}},
+        window.location.origin + window.location.pathname + '?session_id={CHECKOUT_SESSION_ID}#find-my-photos'
+      ),
+      h('input',{value:cfgD.stripeLink,onChange:e=>setCfgD(f=>({...f,stripeLink:e.target.value})),placeholder:'https://buy.stripe.com/xxxxxxxx',style:{...inp(),marginBottom:8}}),
+      h('div',{style:{fontSize:11,color:TX.g2}},'Leave blank to fall back to manual "DM @moto___pov" purchase flow.')
+    ),
+
+    h('div',{style:{background:BG.b,borderRadius:12,border:`1px solid ${BG.d}`,padding:'24px 28px',marginBottom:20}},
+      h('div',{style:{fontSize:11,fontWeight:500,letterSpacing:'.12em',textTransform:'uppercase',color:R,marginBottom:14}},'Verified Payments (Optional, Recommended)'),
+      h('div',{style:{fontSize:12,color:TX.g2,marginBottom:14,lineHeight:1.7}},'Without this, downloads unlock based on trusting the buyer\'s own browser after Stripe redirects them back — fine for a small business, but not bulletproof. For real verification, create a ',h('strong',{style:{color:TX.w}},'restricted API key'),' in Stripe Dashboard → Developers → API keys, scoped to ',h('strong',{style:{color:TX.w}},'"Checkout Sessions: Read" only'),' (no other permissions). This key is visible to site visitors, so the read-only scope matters.'),
+      h('input',{type:'password',value:cfgD.stripeKey,onChange:e=>setCfgD(f=>({...f,stripeKey:e.target.value})),placeholder:'rk_live_••••••••••••••••',style:{...inp(),marginBottom:8}}),
+      h('div',{style:{fontSize:11,color:TX.g2}},'Leave blank to use trust-mode (still works, just less verified).')
+    ),
+
+    h('div',{style:{background:BG.b,borderRadius:12,border:`1px solid ${BG.d}`,padding:'24px 28px',marginBottom:24}},
+      h('div',{style:{fontSize:11,fontWeight:500,letterSpacing:'.12em',textTransform:'uppercase',color:R,marginBottom:12}},'Fallback Contact Email'),
+      h('input',{type:'email',value:cfgD.payEmail,onChange:e=>setCfgD(f=>({...f,payEmail:e.target.value})),placeholder:'hello@motopov.com',style:inp()})
+    ),
+
+    h('div',{style:{display:'flex',gap:10}},
+      h('button',{onClick:saveCfg,style:{flex:1,background:TX.w,color:BG.a,border:'none',borderRadius:8,padding:'13px',fontWeight:600,fontSize:13,letterSpacing:'.07em',textTransform:'uppercase',cursor:'pointer'}},'Save Settings'),
+      h('button',{onClick:()=>setView('admin'),style:{background:'none',border:`1px solid ${BG.d}`,color:TX.g1,borderRadius:8,padding:'13px 20px',fontSize:12,cursor:'pointer',letterSpacing:'.07em',textTransform:'uppercase'}},'Cancel')
+    )
+  );
+
+  return h('div',{style:{color:TX.w,maxWidth:1200,margin:'0 auto',padding:'0 24px 80px 24px',fontFamily:"'Inter',sans-serif"}},
+    Toast,
+    DeliveryNav,
+    view==='events'  && EventsView,
+    view==='gallery' && GalleryView,
+    view==='photo'   && PhotoDetail,
+    view==='download'&& DownloadView,
+    view==='login'   && Login,
+    view==='admin'   && Admin,
+    view==='bookings'&& BookingsView,
+    view==='settings'&& Settings
+  );
+}
+
+const mountTarget = document.getElementById('delivery-react-root');
+if (mountTarget) createRoot(mountTarget).render(h(App));
+</script>
+
+<!-- ══════════════════════════════════ PAGE SCRIPTS ══════════════════════════ -->
+<script type="module">
+import { addDoc, collection } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+
+window.submitBooking = async function(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn  = document.getElementById('booking-submit');
+  const msgEl = document.getElementById('booking-msg');
+  btn.disabled = true; btn.textContent = 'Sending…';
+
+  const data = {
+    name:    form.name.value.trim(),
+    email:   form.email.value.trim(),
+    phone:   form.phone.value.trim(),
+    type:    form.type.value,
+    date:    form.date.value,
+    vehicle: form.vehicle.value.trim(),
+    message: form.message.value.trim(),
+    createdAt: new Date().toISOString(),
+    status: 'pending',
+  };
+
+  const tryWaitFb = () => new Promise((resolve) => {
+    if (window.__fb) return resolve(window.__fb);
+    const t = setInterval(() => { if (window.__fb) { clearInterval(t); resolve(window.__fb); } }, 100);
+    setTimeout(() => { clearInterval(t); resolve(null); }, 8000); // give up after 8s
+  });
+
+  const fb = await tryWaitFb();
+  if (!fb) {
+    msgEl.textContent = 'Connection issue — please email hello@motopov.com directly.';
+    msgEl.className = 'err'; msgEl.style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Request Booking →';
+    return;
+  }
+
+  try {
+    await addDoc(collection(fb.db, 'bookings'), data);
+    msgEl.textContent = "✓ Request sent! I'll get back to you within 24 hours.";
+    msgEl.className = 'ok'; msgEl.style.display = 'block';
+    form.reset();
+  } catch(err) {
+    msgEl.textContent = 'Failed to send. Please email hello@motopov.com directly.';
+    msgEl.className = 'err'; msgEl.style.display = 'block';
+    console.error(err);
+  }
+  btn.disabled = false; btn.textContent = 'Request Booking →';
+};
+</script>
+
+<script>
+// ── Tab switcher (handles both the delivery-portal toggle and in-page anchors) ──
+function switchTab(id, anchor) {
+  const pv = document.getElementById('portfolio-view');
+  const dv = document.getElementById('deliveries-view');
+  const nh = document.getElementById('nav-home');
+  const nd = document.getElementById('nav-delivery');
+  if (!pv || !dv) return;
+
+  if (id === 'deliveries') {
+    pv.style.display = 'none';
+    dv.style.display = 'block';
+    nd?.classList.add('active');
+    nh?.classList.remove('active');
+    window.scrollTo({ top:0, behavior:'smooth' });
+  } else {
+    dv.style.display = 'none';
+    pv.style.display = 'block';
+    nd?.classList.remove('active');
+    nh?.classList.add('active');
+    setTimeout(() => {
+      const targetId = anchor || (window.location.hash ? window.location.hash.slice(1) : null);
+      if (targetId) {
+        const el = document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior:'smooth' });
+      } else {
+        window.scrollTo({ top:0, behavior:'smooth' });
+      }
+    }, 60);
+  }
+}
+window.switchTab = switchTab;
+
+window.addEventListener('hashchange', () => {
+  const hash = window.location.hash.replace('#','');
+  if (hash === 'deliveries' || hash === 'find-my-photos') switchTab('deliveries');
+  else if (hash) switchTab('portfolio', hash);
+});
+
+// Initial route on load
+(function initialRoute(){
+  const hash = window.location.hash.replace('#','');
+  if (hash === 'deliveries' || hash === 'find-my-photos') {
+    switchTab('deliveries');
+  } else {
+    document.getElementById('nav-home')?.classList.add('active');
+  }
+})();
+
+// ── Scroll reveal ──
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold:.08, rootMargin:'0px 0px -32px 0px' });
+document.querySelectorAll('.r').forEach(el => ro.observe(el));
+
+// ── Nav solidify on scroll ──
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  navEl.classList.toggle('solid', window.scrollY > 64);
+}, { passive:true });
+</script>
 </body>
 </html>
