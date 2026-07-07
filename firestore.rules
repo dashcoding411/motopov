@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Gallery events — public read (clients browse), authenticated write (admin only)
+    match /gallery_events/{eventId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Gallery photos — public read (clients view watermarked previews + buy),
+    // authenticated write (only admin uploads/deletes)
+    match /gallery_photos/{photoId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Site config (Stripe link, contact email) — public read so the buy button
+    // works for logged-out visitors, authenticated write
+    match /gallery_config/{doc} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Bookings — anyone can submit a booking request (public create),
+    // only admin can read/manage/delete them
+    match /bookings/{bookingId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
+
+    // Purchases — bookkeeping log written client-side after a verified Stripe
+    // return. Public create (so it logs even for anonymous buyers), admin-only read.
+    match /purchases/{purchaseId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
+  }
+}
