@@ -1,2 +1,27 @@
-# Local config
+# macOS
+.DS_Store
+
+# Node / Firebase CLI
+node_modules/
+npm-debug.log*
+
+# Firebase local cache & debug log
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Local env / secrets — keep these out of git even if firebase-config.js is public
+.env
+.env.*
+*.local
 firebase-config.js
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+
+# Skills lock is machine-specific
+# (kept commented so the file is shared by default)
+# skills-lock.json

@@ -2,38 +2,66 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Gallery events — public read (clients browse), authenticated write (admin only)
+    // ── Only fully verified Firebase Auth users are admins ────────────────
+    function isAdmin() {
+      return request.auth != null
+          && request.auth.token.email_verified == true;
+    }
+
+    // ── Gallery events ─────────────────────────────────────────────────────
+    // Public read — clients browse events on the landing page.
+    // Admin-only write.
     match /gallery_events/{eventId} {
-      allow read: if true;
-      allow write: if request.auth != null;
+      allow read:            if true;
+      allow create, update:  if isAdmin();
+      allow delete:          if isAdmin();
     }
 
-    // Gallery photos — public read (clients view watermarked previews + buy),
-    // authenticated write (only admin uploads/deletes)
+    // ── Gallery photos ─────────────────────────────────────────────────────
+    // Public read — base64 src is readable; canvas watermarking is the
+    // primary protection against casual copying.
+    // Admin-only write.
     match /gallery_photos/{photoId} {
-      allow read: if true;
-      allow write: if request.auth != null;
+      allow read:            if true;
+      allow create, update:  if isAdmin();
+      allow delete:          if isAdmin();
     }
 
-    // Site config (Stripe link, contact email) — public read so the buy button
-    // works for logged-out visitors, authenticated write
-    match /gallery_config/{doc} {
-      allow read: if true;
-      allow write: if request.auth != null;
+    // ── Site config (Stripe link, default price, contact email) ────────────
+    // Public read — the Stripe Payment Link must be visible to all buyers.
+    // No secrets (keys, passwords) are stored here.
+    match /gallery_config/{docId} {
+      allow read:   if true;
+      allow write:  if isAdmin();
     }
 
-    // Bookings — anyone can submit a booking request (public create),
-    // only admin can read/manage/delete them
+    // ── Booking requests ───────────────────────────────────────────────────
+    // Public create — anyone can submit the booking form.
+    // Validated: name and email must be non-empty strings.
+    // Admin-only read/update/delete — only the photographer sees the inbox.
     match /bookings/{bookingId} {
-      allow create: if true;
-      allow read, update, delete: if request.auth != null;
+      allow create: if request.resource.data.keys().hasAll(['name','email','createdAt'])
+                    && request.resource.data.name  is string
+                    && request.resource.data.name.size()  > 0
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() > 0;
+      allow read, update, delete: if isAdmin();
     }
 
-    // Purchases — bookkeeping log written client-side after a verified Stripe
-    // return. Public create (so it logs even for anonymous buyers), admin-only read.
+    // ── Purchase log ───────────────────────────────────────────────────────
+    // Written client-side after Stripe redirects back.
+    // Public create (anonymous buyer logs their own purchase).
+    // Admin-only read. Completely immutable after creation.
     match /purchases/{purchaseId} {
-      allow create: if true;
-      allow read, update, delete: if request.auth != null;
+      allow create: if request.resource.data.keys()
+                       .hasAll(['sessionId','photoId','purchasedAt']);
+      allow read:   if isAdmin();
+      allow update, delete: if false;
+    }
+
+    // ── Deny everything not explicitly listed ──────────────────────────────
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }
