@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Shoot — MOTO___POV</title>
+<meta name="description" content="Book a motorcycle or supercar photography session in Brisbane. Tell me about your machine and I'll lock in a date within 24 hours.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="loader-overlay" class="loader-overlay">
+  <div class="loader-shell">
+    <div class="loader-mark">MOTO<em>___</em>POV</div>
+    <div class="loader-bar"></div>
+    <div class="loader-label">Loading your story</div>
+  </div>
+</div>
+<nav id="nav">
+  <a class="nav-logo" href="index.html">MOTO<em>___</em>POV</a>
+  <ul class="nav-links">
+    <li><a href="work.html">Work</a></li>
+    <li><a href="book.html">Book</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="deliveries.html" class="nav-red">Find My Photos</a></li>
+    <li class="cta"><a href="contact.html">Get in Touch</a></li>
+  </ul>
+  <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <a href="work.html">Work</a>
+  <a href="book.html">Book</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="about.html">About</a>
+  <a href="deliveries.html" class="nav-red">Find My Photos</a>
+  <a href="contact.html" class="cta-mb">Get in Touch</a>
+</div>
+
+<section class="booking-section" id="booking">
+  <div class="sec-label r">Book a Shoot</div>
+  <h2 class="sec-title r" style="margin-bottom:12px;">Let's Plan<br>Your Session</h2>
+  <p class="r" style="color:var(--g1);font-size:14px;line-height:1.7;max-width:480px;margin-bottom:48px;">Drop your details below and I'll hit you back within 24 hours to lock something in.</p>
+  <form id="booking-form" style="max-width:640px;" onsubmit="submitBooking(event)">
+    <div class="booking-grid">
+      <div class="form-field"><label>Your Name *</label><input type="text" name="name" placeholder="First and last name" required></div>
+      <div class="form-field"><label>Email *</label><input type="email" name="email" placeholder="your@email.com" required></div>
+      <div class="form-field"><label>Phone</label><input type="tel" name="phone" placeholder="04xx xxx xxx"></div>
+      <div class="form-field">
+        <label>Shoot Type *</label>
+        <select name="type" required>
+          <option value="" disabled selected>Select...</option>
+          <option>Motorcycle — Street</option><option>Motorcycle — Track</option>
+          <option>Supercar — Street</option><option>Supercar — Track</option>
+          <option>Group / Meet Event</option><option>Commercial / Brand</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-field"><label>Preferred Date</label><input type="date" name="date"></div>
+      <div class="form-field"><label>Vehicle Make &amp; Model</label><input type="text" name="vehicle" placeholder="e.g. Yamaha R1M, Ferrari 488"></div>
+      <div class="form-field full"><label>Tell me about the shoot</label><textarea name="message" placeholder="Where are you based, what are you riding/driving, any ideas for location or vibe?"></textarea></div>
+    </div>
+    <div id="booking-msg"></div>
+    <button type="submit" class="btn-pill solid" style="margin-top:24px;" id="booking-submit">Request Booking →</button>
+  </form>
+</section>
+
+<div class="cta-strip r">
+  <h3>Prefer email or Instagram?</h3>
+  <p>No problem — reach out directly and I'll get back to you just as fast.</p>
+  <a href="contact.html" class="btn-pill ghost">Get in Touch →</a>
+</div>
+
+<footer>
+  <div class="ft-logo">MOTO<em>___</em>POV</div>
+  <div class="ft-copy">© 2026 moto___pov · All rights reserved.</div>
+  <a href="https://www.instagram.com/moto___pov/" target="_blank" class="ft-ig">@moto___pov on Instagram</a>
+</footer>
+
+<script type="module" src="js/firebase-init.js"></script>
+<script type="module" src="js/booking-form.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

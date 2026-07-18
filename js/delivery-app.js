@@ -223,7 +223,7 @@ async function downloadAlbumClean(evtPhotos, evtName) {
 
 // ─── Copy shareable album link ────────────────────────────────────────────────
 function copyAlbumLink(eventId) {
-  const url = `${window.location.origin}${window.location.pathname}?event=${eventId}#find-my-photos`;
+  const url = `${window.location.origin}${window.location.pathname}?event=${eventId}`;
   if (navigator.clipboard) {
     navigator.clipboard.writeText(url).then(() => toast('Album link copied!')).catch(() => prompt('Copy this link:', url));
   } else { prompt('Copy this link:', url); }
@@ -324,7 +324,6 @@ async function resolveCode(raw) {
     STATE.unlockedEvents[ev.id] = true;
     STATE.curEvt = ev; STATE.view = 'gallery'; STATE.filter = 'All';
     toast('✓ Album unlocked — clean downloads available');
-    if (window.switchTab) window.switchTab('deliveries');
     draw(); return;
   }
 
@@ -350,7 +349,6 @@ async function resolveCode(raw) {
     // Also set curEvt so back-button works
     STATE.curEvt = STATE.events.find(ev => ev.id === ph.eventId) || null;
     toast('✓ Photo unlocked — clean download available');
-    if (window.switchTab) window.switchTab('deliveries');
     draw(); return;
   }
 
@@ -606,8 +604,7 @@ async function loadBookings() {
 const _params = new URLSearchParams(window.location.search);
 const _sid    = _params.get('session_id');
 if (_sid) {
-  window.history.replaceState({}, '', window.location.pathname + '#find-my-photos');
-  window.switchTab('deliveries');
+  window.history.replaceState({}, '', window.location.pathname);
   STATE.view = 'download';
   waitFb().then(() => resolvePurchase(_sid));
 }
@@ -1330,7 +1327,7 @@ function draw() {
           <div style="font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:${RED};margin-bottom:6px;">Stripe Payment Link</div>
           <div style="font-size:12px;color:#4a4a4a;margin-bottom:12px;line-height:1.7;">
             Create a Payment Link in Stripe Dashboard → Payment Links → New. After payment, Stripe must redirect to:<br>
-            <code style="display:block;margin-top:6px;background:#161616;padding:8px 12px;border-radius:6px;font-size:11px;color:#fff;word-break:break-all;">${window.location.origin}${window.location.pathname}?session_id={CHECKOUT_SESSION_ID}#find-my-photos</code>
+            <code style="display:block;margin-top:6px;background:#161616;padding:8px 12px;border-radius:6px;font-size:11px;color:#fff;word-break:break-all;">${window.location.origin}${window.location.pathname}?session_id={CHECKOUT_SESSION_ID}</code>
           </div>
           <input id="s-link" type="url" value="${e(STATE.cfg.stripeLink||'')}" placeholder="https://buy.stripe.com/xxxxxxxx"
             style="width:100%;background:#161616;border:1px solid #1e1e1e;border-radius:6px;padding:11px 14px;color:#fff;font-size:14px;font-family:'Inter',sans-serif;outline:none;">

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find My Photos — MOTO___POV</title>
+<meta name="description" content="Find and download your photos from a MOTO___POV shoot. Enter your access code or browse events.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="loader-overlay" class="loader-overlay">
+  <div class="loader-shell">
+    <div class="loader-mark">MOTO<em>___</em>POV</div>
+    <div class="loader-bar"></div>
+    <div class="loader-label">Loading your story</div>
+  </div>
+</div>
+<nav id="nav">
+  <a class="nav-logo" href="index.html">MOTO<em>___</em>POV</a>
+  <ul class="nav-links">
+    <li><a href="work.html">Work</a></li>
+    <li><a href="book.html">Book</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="deliveries.html" class="nav-red">Find My Photos</a></li>
+    <li class="cta"><a href="contact.html">Get in Touch</a></li>
+  </ul>
+  <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <a href="work.html">Work</a>
+  <a href="book.html">Book</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="about.html">About</a>
+  <a href="deliveries.html" class="nav-red">Find My Photos</a>
+  <a href="contact.html" class="cta-mb">Get in Touch</a>
+</div>
+
+<div id="deliveries-view" style="padding-top:90px;min-height:100vh;background:#070707;">
+  <div id="delivery-root"></div>
+</div>
+
+<script type="module" src="js/firebase-init.js"></script>
+<script type="module" src="js/delivery-app.js"></script>
+<script src="js/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</body>
+</html>

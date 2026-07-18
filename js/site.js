@@ -1,27 +1,3 @@
-function switchTab(tab, anchor) {
-  const pv = document.getElementById('portfolio-view');
-  const dv = document.getElementById('deliveries-view');
-  const nh = document.getElementById('nav-home');
-  const nd = document.getElementById('nav-delivery');
-  if (tab === 'deliveries') {
-    pv.style.display = 'none';
-    dv.style.display = 'block';
-    nd?.classList.add('active');
-    nh?.classList.remove('active');
-    window.scrollTo({ top:0, behavior:'smooth' });
-  } else {
-    dv.style.display = 'none';
-    pv.style.display = 'block';
-    nd?.classList.remove('active');
-    nh?.classList.add('active');
-    if (anchor) setTimeout(() => {
-      document.getElementById(anchor)?.scrollIntoView({ behavior:'smooth' });
-    }, 60);
-    else window.scrollTo({ top:0, behavior:'smooth' });
-  }
-}
-window.switchTab = switchTab;
-
 // Scroll reveal
 const ro = new IntersectionObserver(entries =>
   entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); }),
@@ -34,17 +10,14 @@ const navEl = document.getElementById('nav');
 window.addEventListener('scroll', () =>
   navEl.classList.toggle('solid', window.scrollY > 64), { passive:true });
 
-// Hash routing
-const initialHash = window.location.hash.replace('#','');
-if (initialHash === 'deliveries' || initialHash === 'find-my-photos') {
-  switchTab('deliveries');
-} else {
-  document.getElementById('nav-home')?.classList.add('active');
-}
-window.addEventListener('hashchange', () => {
-  const h = window.location.hash.replace('#','');
-  if (h === 'deliveries' || h === 'find-my-photos') switchTab('deliveries');
-});
+// Highlight the nav link matching the current page
+(() => {
+  const here = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-links a, .nav-mobile a').forEach(a => {
+    const href = a.getAttribute('href');
+    if (href === here) a.classList.add('active');
+  });
+})();
 
 window.addEventListener("load", () => {
   const loader = document.getElementById("loader-overlay");
